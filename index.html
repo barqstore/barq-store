@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lootak Store</title>
-<meta name="claude:search" content="Lootak Store is a demo Arabic and English storefront for PC games on Steam. Visitors search, filter and sort games, keep favorites, fill a cart, apply a coupon and place a test order. Dark purple and blue design.">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27367%20260%20466%20446%27%3E%3Crect%20x%3D%27367%27%20y%3D%27260%27%20width%3D%27466%27%20height%3D%27446%27%20fill%3D%27%230b0b0d%27/%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M523%20290H755L697%20359H546L515%20390V425L539%20448H616L554%20518H508L446%20456V367Z%27/%3E%3Cpath%20fill%3D%27%23e52434%27%20d%3D%27M647%20448H693L755%20510V599L678%20676H446L504%20607H655L686%20576V541L662%20518H585Z%27/%3E%3C/svg%3E">
+<title>SANAD Store</title>
+<meta name="claude:search" content="SANAD Store is a demo Arabic and English storefront for PC games on Steam. Visitors search, filter and sort games, keep favorites, fill a cart, apply a coupon and place a test order. Dark purple and blue design.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0a1a;--card:#17142b;--line:#2e2950;--text:#eeecff;--mute:#a29dc4;--v:#7c4dff;--c:#35d6f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#151518;--line:#2b2b31;--text:#fff;--mute:#a5a5ad;--v:#e52434;--c:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:300 15px/1.7 "Readex Pro",sans-serif}
+body{background:var(--bg);color:var(--text);font:300 15px/1.7 "Alexandria",sans-serif}
 main{max-width:1000px;margin:auto;padding:16px}
 header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.logo{font:700 26px "Readex Pro",sans-serif;color:var(--c);margin-inline-end:auto}
+.logo{font:700 26px "Alexandria",sans-serif;color:var(--c);margin-inline-end:auto}
 button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
 button{cursor:pointer}button:hover{border-color:var(--c)}
 :focus-visible{outline:2px solid var(--c)}
 .go{background:var(--v);border-color:var(--v);font-weight:500;color:#fff}
-.hero{position:relative;overflow:hidden;margin:16px 0;min-height:250px;display:flex;align-items:flex-end;border-radius:20px;border:1px solid var(--line);background:#100d22}
+.hero{position:relative;overflow:hidden;margin:16px 0;min-height:250px;display:flex;align-items:flex-end;border-radius:20px;border:1px solid var(--line);background:#111114}
 #wall{position:absolute;inset:-60px -40px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;transform:rotate(-8deg);direction:ltr}
 #wall img{width:100%;aspect-ratio:460/215;object-fit:cover;border-radius:8px;display:block}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0c0a1a 12%,#0c0a1ae0 45%,#0c0a1a40)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0b0b0d 12%,#0b0b0de0 45%,#0b0b0d40)}
 .ht{position:relative;z-index:1;padding:22px 18px}
 h1{font-size:clamp(30px,7vw,52px);line-height:1.35}
 .ht p{color:var(--c);font-weight:500}
@@ -36,11 +37,24 @@ s{color:var(--mute);font-size:13px}b{color:var(--c)}small{color:var(--mute)}
 dialog{margin:auto;width:min(440px,92vw);max-height:85vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px}
 dialog::backdrop{background:#000a}
 dialog input{width:100%;margin-top:8px}
+
+.logo{height:17px;width:auto;margin-inline-end:auto;flex:none}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+button,input,select{border-radius:2px}
+button:hover{border-color:var(--v)}
+:focus-visible{outline-color:var(--v)}
+.go,[data-add]{background:var(--v);border-color:var(--v);color:#fff;font-weight:500;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.go:focus-visible,[data-add]:focus-visible{outline-offset:-4px;outline-color:#fff}
+[data-fav][aria-pressed=true]{color:var(--v)}
+.hero{border-radius:0;clip-path:polygon(34px 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%,0 34px);border:0;border-bottom:4px solid var(--v)}
+h1{font-weight:800}
+article{border-radius:0;border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+dialog{border-radius:2px;border-top:4px solid var(--v)}
 </style>
 </head>
 <body>
 <main>
-<header><span class="logo">Lootak</span><button id="lang"></button><select id="cur" aria-label="Currency"><option>JOD</option><option>USD</option><option>SAR</option></select><button id="favB"></button><button id="cartB" class="go"></button></header>
+<header><svg class="logo" viewBox="871 362 1261 242" role="img" aria-label="SANAD" direction="ltr"><g transform="translate(871 362) scale(.627) translate(-446 -290)"><path fill="#fff" d="M523 290H755L697 359H546L515 390V425L539 448H616L554 518H508L446 456V367Z"/><path fill="#e52434" d="M647 448H693L755 510V599L678 676H446L504 607H655L686 576V541L662 518H585Z"/></g><path fill="#fff" d="M1132 604V430L1200 362H1267L1335 430V604H1286V541H1180V604ZM1180 497H1286V449L1248 411H1219L1180 449ZM1402 604V362H1455L1547 512V362H1595V604H1542L1451 454V604ZM1663 604V430L1731 362H1798L1866 430V604H1818V541H1711V604ZM1711 497H1818V449L1779 411H1750L1711 449ZM1934 362H2059L2132 435V531L2059 604H1934ZM1982 411V555H2040L2083 512V454L2040 411Z"/></svg><button id="lang"></button><select id="cur" aria-label="Currency"><option>JOD</option><option>USD</option><option>SAR</option></select><button id="favB"></button><button id="cartB" class="go"></button></header>
 <section class="hero"><div id="wall" aria-hidden="true"></div><div class="ht"><h1 id="h"></h1><p id="p"></p></div></section>
 <div class="bar"><input id="q" type="search"><select id="sort"></select></div>
 <div id="grid"></div>
@@ -53,8 +67,8 @@ const $=i=>document.getElementById(i);
 let PID="steamstore-55d67";
 try{PID=localStorage.lootakPid||PID}catch{}
 let G={},state="loading";
-const T={ar:{h:"العب أكثر، ادفع أقل",p:"ألعاب Steam بأسعار بتتحدث تلقائياً",q:"ابحث عن لعبة",cats:["كل التصنيفات","رعب","RPG","سباقات","مستقلة","محاكاة","استراتيجية"],sorts:["الافتراضي","السعر: الأقل","السعر: الأعلى"],loading:"عم نجيب الأسعار...",usp:"ستيم الأمريكي:",e403:"فايربيس رافض القراءة: انشر الـ Rules.",e404:"رقم المشروع غلط.",enet:"ما قدرنا نوصل لفايربيس.",nodata:"مجموعة store فاضية: شغّل update.js واستنى يصير أخضر.",pid:"الصق Project ID هون",retry:"جرّب",add:"أضف للسلة",added:"انضافت للسلة",cart:"السلة",fav:"المفضلة",empty:"ما في ألعاب هون لسا.",type:"نوع المنتج: مفتاح تفعيل Steam (تجريبي). التوافق مع منطقتك لازم يتأكد قبل البيع الحقيقي. لا توجد تقييمات بعد.",total:"المجموع",coupon:"كوبون خصم (جرّب LOOTAK5)",name:"الاسم",mail:"البريد الإلكتروني",order:"تأكيد طلب تجريبي",bad:"اكتب اسمك وبريد صحيح.",done:"انسجل طلب تجريبي رقم ",nopay:"ما انسحب أي مبلغ وما في مفتاح رح ينبعت.",close:"إغلاق",note:"نسخة تجريبية: الأسعار وأسعار العملات تقريبية، والدفع غير مربوط.",other:"English"},
-en:{h:"Play more, pay less",p:"Steam games with prices that update automatically",q:"Search games",cats:["All categories","Horror","RPG","Racing","Indie","Simulation","Strategy"],sorts:["Default","Price: low","Price: high"],loading:"Loading prices...",usp:"US Steam:",e403:"Firebase refused the read: publish the Rules.",e404:"Wrong project ID.",enet:"Could not reach Firebase.",nodata:"The store collection is empty: run update.js and wait for green.",pid:"Paste the Project ID",retry:"Retry",add:"Add to cart",added:"Added to cart",cart:"Cart",fav:"Favorites",empty:"No games here yet.",type:"Product type: Steam activation key (demo). Region compatibility must be confirmed before real sales. No reviews yet.",total:"Total",coupon:"Coupon (try LOOTAK5)",name:"Name",mail:"Email",order:"Place test order",bad:"Enter your name and a valid email.",done:"Test order saved: ",nopay:"Nothing was charged and no key will be sent.",close:"Close",note:"Demo: prices and exchange rates are approximate; payment is not connected.",other:"العربية"}};
+const T={ar:{h:"العب أكثر، ادفع أقل",p:"ألعاب Steam بأسعار بتتحدث تلقائياً",q:"ابحث عن لعبة",cats:["كل التصنيفات","رعب","RPG","سباقات","مستقلة","محاكاة","استراتيجية"],sorts:["الافتراضي","السعر: الأقل","السعر: الأعلى"],loading:"عم نجيب الأسعار...",usp:"ستيم الأمريكي:",e403:"فايربيس رافض القراءة: انشر الـ Rules.",e404:"رقم المشروع غلط.",enet:"ما قدرنا نوصل لفايربيس.",nodata:"مجموعة store فاضية: شغّل update.js واستنى يصير أخضر.",pid:"الصق Project ID هون",retry:"جرّب",add:"أضف للسلة",added:"انضافت للسلة",cart:"السلة",fav:"المفضلة",empty:"ما في ألعاب هون لسا.",type:"نوع المنتج: مفتاح تفعيل Steam (تجريبي). التوافق مع منطقتك لازم يتأكد قبل البيع الحقيقي. لا توجد تقييمات بعد.",total:"المجموع",coupon:"كوبون خصم (جرّب SANAD5)",name:"الاسم",mail:"البريد الإلكتروني",order:"تأكيد طلب تجريبي",bad:"اكتب اسمك وبريد صحيح.",done:"انسجل طلب تجريبي رقم ",nopay:"ما انسحب أي مبلغ وما في مفتاح رح ينبعت.",close:"إغلاق",note:"نسخة تجريبية: الأسعار وأسعار العملات تقريبية، والدفع غير مربوط.",other:"English"},
+en:{h:"Play more, pay less",p:"Steam games with prices that update automatically",q:"Search games",cats:["All categories","Horror","RPG","Racing","Indie","Simulation","Strategy"],sorts:["Default","Price: low","Price: high"],loading:"Loading prices...",usp:"US Steam:",e403:"Firebase refused the read: publish the Rules.",e404:"Wrong project ID.",enet:"Could not reach Firebase.",nodata:"The store collection is empty: run update.js and wait for green.",pid:"Paste the Project ID",retry:"Retry",add:"Add to cart",added:"Added to cart",cart:"Cart",fav:"Favorites",empty:"No games here yet.",type:"Product type: Steam activation key (demo). Region compatibility must be confirmed before real sales. No reviews yet.",total:"Total",coupon:"Coupon (try SANAD5)",name:"Name",mail:"Email",order:"Place test order",bad:"Enter your name and a valid email.",done:"Test order saved: ",nopay:"Nothing was charged and no key will be sent.",close:"Close",note:"Demo: prices and exchange rates are approximate; payment is not connected.",other:"العربية"}};
 let L="ar",favOnly=false,code="",S={cart:[],fav:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.lootak||"{}"))}catch{}
 const save=()=>{try{localStorage.lootak=JSON.stringify(S)}catch{}};
@@ -105,7 +119,7 @@ function ui(){
 function show(h){$("d").innerHTML=h+`<p style="margin-top:10px"><button data-close>${t().close}</button></p>`;if(!$("d").open)$("d").showModal()}
 function cart(){
  const items=S.cart.filter(i=>G[i]);
- const sum=up(items.reduce((a,i)=>a+ours(G[i]),0)*(code=="LOOTAK5"?.95:1));
+ const sum=up(items.reduce((a,i)=>a+ours(G[i]),0)*(code=="SANAD5"?.95:1));
  show(`<h2>${t().cart}</h2>`+(items.length?items.map(i=>`<div class="row"><span>${esc(G[i].name)}</span>${price(G[i])}<button data-del="${i}">✕</button></div>`).join("")+`<p>${t().total}: <b>${money(sum)}</b></p><input id="cp" placeholder="${t().coupon}" value="${code}"><input id="nm" placeholder="${t().name}"><input id="em" type="email" placeholder="${t().mail}"><p id="err" role="alert"></p><button class="go" data-order>${t().order}</button>`:`<p>${t().empty}</p>`));
 }
 document.addEventListener("click",e=>{
@@ -119,7 +133,7 @@ document.addEventListener("click",e=>{
  else if(d.del){S.cart=S.cart.filter(x=>x!=d.del);save();grid();cart()}
  else if("order"in d){
   if(!$("nm").value.trim()||!/^\S+@\S+\.\S+$/.test($("em").value)){$("err").textContent=t().bad;return}
-  S.cart=[];save();grid();show(`<h2>${t().done}F-${Date.now().toString().slice(-6)}</h2><p>${t().nopay}</p>`)}
+  S.cart=[];save();grid();show(`<h2>${t().done}S-${Date.now().toString().slice(-6)}</h2><p>${t().nopay}</p>`)}
  else if("retry"in d){PID=$("pid").value.trim();try{localStorage.lootakPid=PID}catch{}load()}
  else if("close"in d)$("d").close();
 });
