@@ -49,6 +49,7 @@ button:hover{border-color:var(--v)}
 h1{font-weight:800}
 article{border-radius:0;border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 dialog{border-radius:2px;border-top:4px solid var(--v)}
+article{content-visibility:auto;contain-intrinsic-size:auto 250px}
 </style>
 </head>
 <body>
@@ -66,8 +67,8 @@ const $=i=>document.getElementById(i);
 let PID="steamstore-55d67";
 try{PID=localStorage.lootakPid||PID}catch{}
 let G={},state="loading";
-const T={ar:{h:"العب أكثر، ادفع أقل",p:"ألعاب Steam بأسعار أقل",q:"ابحث عن لعبة",cats:["كل التصنيفات","رعب","RPG","سباقات","مستقلة","محاكاة","استراتيجية"],sorts:["الافتراضي","السعر: الأقل","السعر: الأعلى"],loading:"عم نجيب الأسعار...",e403:"فايربيس رافض القراءة: انشر الـ Rules.",e404:"رقم المشروع غلط.",enet:"ما قدرنا نوصل لفايربيس.",nodata:"مجموعة store فاضية: شغّل update.js واستنى يصير أخضر.",pid:"الصق Project ID هون",retry:"جرّب",add:"أضف للسلة",added:"انضافت للسلة",cart:"السلة",fav:"المفضلة",empty:"ما في ألعاب هون لسا.",type:"نوع المنتج: مفتاح تفعيل Steam (تجريبي). التوافق مع منطقتك لازم يتأكد قبل البيع الحقيقي. لا توجد تقييمات بعد.",total:"المجموع",coupon:"كوبون خصم (جرّب SANAD5)",name:"الاسم",mail:"البريد الإلكتروني",order:"تأكيد طلب تجريبي",bad:"اكتب اسمك وبريد صحيح.",done:"انسجل طلب تجريبي رقم ",nopay:"ما انسحب أي مبلغ وما في مفتاح رح ينبعت.",close:"إغلاق",other:"English"},
-en:{h:"Play more, pay less",p:"Steam games at lower prices",q:"Search games",cats:["All categories","Horror","RPG","Racing","Indie","Simulation","Strategy"],sorts:["Default","Price: low","Price: high"],loading:"Loading prices...",e403:"Firebase refused the read: publish the Rules.",e404:"Wrong project ID.",enet:"Could not reach Firebase.",nodata:"The store collection is empty: run update.js and wait for green.",pid:"Paste the Project ID",retry:"Retry",add:"Add to cart",added:"Added to cart",cart:"Cart",fav:"Favorites",empty:"No games here yet.",type:"Product type: Steam activation key (demo). Region compatibility must be confirmed before real sales. No reviews yet.",total:"Total",coupon:"Coupon (try SANAD5)",name:"Name",mail:"Email",order:"Place test order",bad:"Enter your name and a valid email.",done:"Test order saved: ",nopay:"Nothing was charged and no key will be sent.",close:"Close",other:"العربية"}};
+const T={ar:{h:"العب أكثر، ادفع أقل",p:"ألعاب Steam بأسعار بتتحدث تلقائياً",q:"ابحث عن لعبة",cats:["كل التصنيفات","رعب","RPG","سباقات","مستقلة","محاكاة","استراتيجية"],sorts:["الافتراضي","السعر: الأقل","السعر: الأعلى"],loading:"عم نجيب الأسعار...",e403:"فايربيس رافض القراءة: انشر الـ Rules.",e404:"رقم المشروع غلط.",enet:"ما قدرنا نوصل لفايربيس.",nodata:"مجموعة store فاضية: شغّل update.js واستنى يصير أخضر.",pid:"الصق Project ID هون",retry:"جرّب",add:"أضف للسلة",added:"انضافت للسلة",cart:"السلة",fav:"المفضلة",empty:"ما في ألعاب هون لسا.",type:"نوع المنتج: مفتاح تفعيل Steam (تجريبي). التوافق مع منطقتك لازم يتأكد قبل البيع الحقيقي. لا توجد تقييمات بعد.",total:"المجموع",coupon:"كوبون خصم (جرّب SANAD5)",name:"الاسم",mail:"البريد الإلكتروني",order:"تأكيد طلب تجريبي",bad:"اكتب اسمك وبريد صحيح.",done:"انسجل طلب تجريبي رقم ",nopay:"ما انسحب أي مبلغ وما في مفتاح رح ينبعت.",close:"إغلاق",other:"English"},
+en:{h:"Play more, pay less",p:"Steam games with prices that update automatically",q:"Search games",cats:["All categories","Horror","RPG","Racing","Indie","Simulation","Strategy"],sorts:["Default","Price: low","Price: high"],loading:"Loading prices...",e403:"Firebase refused the read: publish the Rules.",e404:"Wrong project ID.",enet:"Could not reach Firebase.",nodata:"The store collection is empty: run update.js and wait for green.",pid:"Paste the Project ID",retry:"Retry",add:"Add to cart",added:"Added to cart",cart:"Cart",fav:"Favorites",empty:"No games here yet.",type:"Product type: Steam activation key (demo). Region compatibility must be confirmed before real sales. No reviews yet.",total:"Total",coupon:"Coupon (try SANAD5)",name:"Name",mail:"Email",order:"Place test order",bad:"Enter your name and a valid email.",done:"Test order saved: ",nopay:"Nothing was charged and no key will be sent.",close:"Close",other:"العربية"}};
 let L="ar",favOnly=false,code="",S={cart:[],fav:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.lootak||"{}"))}catch{}
 const save=()=>{try{localStorage.lootak=JSON.stringify(S)}catch{}};
@@ -78,9 +79,10 @@ const money=n=>n+" "+$("cur").value;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const ours=g=>up(conv(g.usd));
 const price=g=>{const u=up(conv(g.us||0));return `<span>`+(u>ours(g)?`<small><s>${money(u)}</s></small><br>`:"")+`<b>${money(ours(g))}</b></span>`};
-const cover=(g,i)=>`<button class="cover" data-open="${i}"><img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy"></button>`;
+const cover=(g,i)=>`<button class="cover" data-open="${i}"><img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy" decoding="async"></button>`;
+const count=()=>$("cartB").textContent=`${t().cart} (${S.cart.filter(i=>G[i]).length})`;
 function grid(){
- $("cartB").textContent=`${t().cart} (${S.cart.filter(i=>G[i]).length})`;
+ count();
  if(state!="ok"){$("grid").innerHTML=`<div style="grid-column:1/-1"><p>${t()[state]}</p>`+(state=="loading"?"":`<input id="pid" dir="ltr" placeholder="${t().pid}" value="${esc(PID)}"> <button data-retry>${t().retry}</button>`)+`</div>`;return}
  let l=Object.keys(G).filter(i=>G[i].name.toLowerCase().includes($("q").value.toLowerCase()));
  const s=+$("sort").value;
@@ -125,11 +127,11 @@ document.addEventListener("click",e=>{
  if(b.id=="lang"){L=L=="ar"?"en":"ar";ui()}
  else if(b.id=="cartB")cart();
  else if(d.open)show(cover(G[d.open],d.open)+`<p>${price(G[d.open])}</p><p>${t().type}</p><button class="go" data-add="${d.open}">${t().add}</button>`);
- else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();grid();b.textContent=t().added}
- else if(d.del){S.cart=S.cart.filter(x=>x!=d.del);save();grid();cart()}
+ else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();count();b.textContent=t().added}
+ else if(d.del){S.cart=S.cart.filter(x=>x!=d.del);save();count();cart()}
  else if("order"in d){
   if(!$("nm").value.trim()||!/^\S+@\S+\.\S+$/.test($("em").value)){$("err").textContent=t().bad;return}
-  S.cart=[];save();grid();show(`<h2>${t().done}S-${Date.now().toString().slice(-6)}</h2><p>${t().nopay}</p>`)}
+  S.cart=[];save();count();show(`<h2>${t().done}S-${Date.now().toString().slice(-6)}</h2><p>${t().nopay}</p>`)}
  else if("retry"in d){PID=$("pid").value.trim();try{localStorage.lootakPid=PID}catch{}load()}
  else if("close"in d)$("d").close();
 });
