@@ -57,6 +57,9 @@ dialog:has(.pay){background:#fff;color:#17131f;border-radius:16px}
 .pay .f{border-bottom:1px solid #e6e6ec;padding:10px 0}.pay .f b{display:block}.pay .al{display:flex;justify-content:space-between;align-items:center}
 .pay label{display:block;margin:14px 0}.pay input,.pay button,dialog:has(.pay) [data-close]{background:#fff;color:#17131f;border:1px solid #d9d9e0}
 .pay .f b{color:#17131f}
+.ig.or{background:#f26a00}
+html[dir=rtl] .pay .f b{text-align:right}
+html[dir=ltr] .pay .f b{text-align:left}
 </style>
 </head>
 <body>
@@ -128,7 +131,7 @@ const w=(ar,en)=>L=="ar"?ar:en;
 const items=()=>S.cart.filter(i=>G[i]);
 const total=()=>up(items().reduce((a,i)=>a+ours(G[i]),0));
 const orderMsg=paid=>[w("طلب جديد من BARQ","New BARQ order")+" "+no,...items().map(i=>"- "+G[i].name+" ("+money(ours(G[i]))+")"),w("المجموع: ","Total: ")+money(total()),...(nm?[w("اسم المحوّل: ","Sender: ")+nm]:[]),w("الدفع: CliQ","Payment: CliQ"),...(paid?[w("حوّلت المبلغ","I have transferred the amount")]:[])].join("\n");
-const igLink=(txt,paid)=>`<a class="ig" data-ig="${paid?1:""}" href="${IG}" target="_blank" rel="noopener">${txt}</a>`;
+const igLink=(txt,paid)=>`<a class="ig${paid?"":" or"}" data-ig="${paid?1:""}" href="${IG}" target="_blank" rel="noopener">${txt}</a>`;
 function cart(){
  no=no||"BRQ-"+Date.now().toString(36).toUpperCase();
  show(`<h2>${t().cart}</h2>`+(items().length?items().map(i=>`<div class="row"><span>${esc(G[i].name)}</span>${price(G[i])}<button data-del="${i}">✕</button></div>`).join("")+`<p>${t().total}: <b>${money(total())}</b></p><button class="go" data-order style="width:100%;margin-top:12px">${w("إتمام الطلب من الموقع","Checkout on site")}</button>${igLink(w("طلب عبر انستقرام","Order on Instagram"))}`:`<p>${t().empty}</p>`));
@@ -138,7 +141,7 @@ function checkout(){
  show(`<div class="pay"><h2>${w("إتمام الطلب من الموقع","Checkout")}</h2><small>${w("حوّل المبلغ على كليك، وبعدها راسلنا عشان نتأكد ونسلمك طلبك.","Transfer with CliQ, then message us so we can confirm and deliver.")}</small><hr>
 <small>${w("المبلغ المطلوب تحويله","Amount to transfer")}</small><div class="amt" dir="ltr">${money(total())}</div><hr>
 <h3>${w("طريقة الدفع","Payment method")}</h3><div class="m">◉ CliQ</div><small>${w("رقم الطلب","Order no.")}: <span dir="ltr">${no}</span></small><hr>
-${f(w("اسم المستفيد","Beneficiary"),"JAMAL MOH'D KHAMIS AL SHARIF")}${f(w("البنك","Bank"),w("بنك ريفلكت","Reflect"))}
+${f(w("اسم المستفيد","Beneficiary"),"JAMAL MOH'D KHAMIS AL SHARIF")}${f(w("البنك","Bank"),w("ريفلكت","Reflect"))}
 <div class="f al"><div><small>${w("الاسم المستعار للتحويل","CliQ alias")}</small><b>${ALIAS}</b></div><button data-alias>${w("نسخ","Copy")}</button></div>
 <label>${w("اسم المحوّل (اختياري)","Sender name (optional)")}<input id="nm" value="${esc(nm)}"></label>
 <p><small>${w("الضغط على الزر ما بيأكد الدفع. بنتأكد من وصول المبلغ قبل التسليم. ابعت صورة الإيصال بمحادثة انستقرام، ورسالة الطلب بتنتسخ لحالها: الصقها هناك.","The button does not confirm payment. We check the money arrived before delivery. Attach the receipt in the Instagram chat and paste the copied order message.")}</small></p>
