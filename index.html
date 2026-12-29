@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090d'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='21' font-weight='800' text-anchor='middle' fill='%23e52434'%3EB%3C/text%3E%3C/svg%3E">
 <title>BARQ Store</title>
-<meta name="claude:search" content="BARQ Store is a demo Arabic and English storefront for PC games on Steam. Visitors search, filter and sort games, keep favorites, fill a cart, choose CliQ or cash and order through Instagram. Dark purple and blue design.">
+<meta name="claude:search" content="BARQ Store is a demo Arabic and English storefront for PC games on Steam. Visitors search, filter and sort games, keep favorites, fill a cart, pay by CliQ and order through Instagram. Dark purple and blue design.">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0d;--card:#151518;--line:#2b2b31;--text:#fff;--mute:#a5a5ad;--v:#e52434;--c:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -49,6 +49,13 @@ button:hover{border-color:var(--v)}
 h1{font-weight:800}
 article{border-radius:0;border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 dialog{border-radius:2px;border-top:4px solid var(--v)}
+.ig{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:8px;background:#0b7a53;color:#fff;text-decoration:none;font-weight:500}
+dialog:has(.pay){background:#fff;color:#17131f;border-radius:16px}
+.pay small{display:block;color:#6b6b75}.pay hr{border:0;border-top:1px solid #e6e6ec;margin:14px 0}
+.pay .amt{font-size:36px;font-weight:800;color:#e52434;text-align:left}
+.pay .m{border:1px solid #e52434;background:#fdf0f1;color:#e52434;font-weight:800;border-radius:10px;padding:14px;margin:8px 0}
+.pay .f{border-bottom:1px solid #e6e6ec;padding:10px 0}.pay .f b{display:block}.pay .al{display:flex;justify-content:space-between;align-items:center}
+.pay label{display:block;margin:14px 0}.pay input,.pay button,dialog:has(.pay) [data-close]{background:#fff;color:#17131f;border:1px solid #d9d9e0}
 </style>
 </head>
 <body>
@@ -114,18 +121,27 @@ function ui(){
  grid();
 }
 function show(h){$("d").innerHTML=h+`<p style="margin-top:10px"><button data-close>${t().close}</button></p>`;if(!$("d").open)$("d").showModal()}
-let pay="cliq",nm="",no="";
+let nm="",no="";
 const IG="https://ig.me/m/barq_storejo",ALIAS="jamalmoh";
 const w=(ar,en)=>L=="ar"?ar:en;
 const items=()=>S.cart.filter(i=>G[i]);
 const total=()=>up(items().reduce((a,i)=>a+ours(G[i]),0));
-const orderMsg=()=>[w("طلب جديد من BARQ","New BARQ order")+" "+no,...items().map(i=>"- "+G[i].name+" ("+money(ours(G[i]))+")"),w("المجموع: ","Total: ")+money(total()),w("الاسم: ","Name: ")+(nm||"-"),w("الدفع: ","Payment: ")+(pay=="cliq"?"CliQ":w("كاش","Cash"))].join("\n");
-const cliq=()=>pay=="cliq"?`<div style="border:1px solid var(--line);padding:12px;margin-top:10px">CliQ: <b dir="ltr">${ALIAS}</b><br>${w("البنك: ريفلكت","Bank: Reflect")}<br>${w("الاسم","Name")}: <span dir="ltr">Jamal Mohammad Khamees Alshareef</span><br><button data-alias>${w("نسخ الاسم المستعار","Copy alias")}</button></div>`:`<p>${w("الدفع كاش عند الاستلام، بنتفق على التسليم بالمحادثة.","Pay cash; we arrange it in the chat.")}</p>`;
-const igLink=()=>`<a class="go" data-ig href="${IG}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;margin-top:10px;text-decoration:none;color:#fff">${w("اطلب عبر انستقرام","Order on Instagram")}</a><p style="font-size:13px">${w("رسالة الطلب بتنتسخ لحالها، الصقها بالمحادثة وابعتها.","Your order message is copied; paste it in the chat and send.")}</p>`;
+const orderMsg=paid=>[w("طلب جديد من BARQ","New BARQ order")+" "+no,...items().map(i=>"- "+G[i].name+" ("+money(ours(G[i]))+")"),w("المجموع: ","Total: ")+money(total()),...(nm?[w("اسم المحوّل: ","Sender: ")+nm]:[]),w("الدفع: CliQ","Payment: CliQ"),...(paid?[w("حوّلت المبلغ","I have transferred the amount")]:[])].join("\n");
+const igLink=(txt,paid)=>`<a class="ig" data-ig="${paid?1:""}" href="${IG}" target="_blank" rel="noopener">${txt}</a>`;
 function cart(){
- no=no||"B-"+Date.now().toString().slice(-6);
- const opt=(v,n)=>`<label style="display:block;margin-top:8px"><input type="radio" name="pay" value="${v}" ${pay==v?"checked":""} style="width:auto;margin:0 0 0 8px"> ${n}</label>`;
- show(`<h2>${t().cart}</h2>`+(items().length?items().map(i=>`<div class="row"><span>${esc(G[i].name)}</span>${price(G[i])}<button data-del="${i}">✕</button></div>`).join("")+`<p>${t().total}: <b>${money(total())}</b></p><input id="nm" placeholder="${t().name}" value="${esc(nm)}"><p style="margin-top:10px">${w("طريقة الدفع","Payment method")}</p>${opt("cliq","CliQ")}${opt("cash",w("كاش","Cash"))}<p><button class="go" data-order style="width:100%;margin-top:12px">${w("إتمام الطلب من الموقع","Checkout on site")}</button></p>${igLink()}`:`<p>${t().empty}</p>`));
+ no=no||"BRQ-"+Date.now().toString(36).toUpperCase();
+ show(`<h2>${t().cart}</h2>`+(items().length?items().map(i=>`<div class="row"><span>${esc(G[i].name)}</span>${price(G[i])}<button data-del="${i}">✕</button></div>`).join("")+`<p>${t().total}: <b>${money(total())}</b></p><button class="go" data-order style="width:100%;margin-top:12px">${w("إتمام الطلب من الموقع","Checkout on site")}</button>${igLink(w("طلب عبر انستقرام","Order on Instagram"))}`:`<p>${t().empty}</p>`));
+}
+function checkout(){
+ const f=(label,val)=>`<div class="f"><small>${label}</small><b dir="auto">${val}</b></div>`;
+ show(`<div class="pay"><h2>${w("إتمام الطلب من الموقع","Checkout")}</h2><small>${w("حوّل المبلغ على كليك، وبعدها راسلنا عشان نتأكد ونسلمك طلبك.","Transfer with CliQ, then message us so we can confirm and deliver.")}</small><hr>
+<small>${w("المبلغ المطلوب تحويله","Amount to transfer")}</small><div class="amt" dir="ltr">${money(total())}</div><hr>
+<h3>${w("طريقة الدفع","Payment method")}</h3><div class="m">◉ CliQ</div><small>${w("رقم الطلب","Order no.")}: <span dir="ltr">${no}</span></small><hr>
+${f(w("اسم المستفيد","Beneficiary"),"Jamal Mohammad Khamees Alshareef")}${f(w("البنك","Bank"),w("بنك ريفلكت","Reflect"))}
+<div class="f al"><div><small>${w("الاسم المستعار للتحويل","CliQ alias")}</small><b>${ALIAS}</b></div><button data-alias>${w("نسخ","Copy")}</button></div>
+<label>${w("اسم المحوّل (اختياري)","Sender name (optional)")}<input id="nm" value="${esc(nm)}"></label>
+<p><small>${w("الضغط على الزر ما بيأكد الدفع. بنتأكد من وصول المبلغ قبل التسليم. ابعت صورة الإيصال بمحادثة انستقرام، ورسالة الطلب بتنتسخ لحالها: الصقها هناك.","The button does not confirm payment. We check the money arrived before delivery. Attach the receipt in the Instagram chat and paste the copied order message.")}</small></p>
+${igLink(w("حوّلت المبلغ، تواصل للتسليم","I transferred, contact for delivery"),1)}</div>`);
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -134,13 +150,13 @@ document.addEventListener("click",e=>{
  else if(d.open)show(cover(G[d.open],d.open)+`<h2 dir="auto">${esc(G[d.open].name)}</h2><p dir="auto">${esc((L=="ar"?G[d.open].desc:G[d.open].descEn||G[d.open].desc)||t().nodesc)}</p><p>${price(G[d.open])}</p><p>${t().type}</p><button class="go" data-add="${d.open}">${t().add}</button>`);
  else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();grid();b.textContent=t().added}
  else if(d.del){S.cart=S.cart.filter(x=>x!=d.del);save();grid();cart()}
- else if("order"in d)show(`<h2>${w("طلبك","Your order")} ${no}</h2><p>${t().total}: <b>${money(total())}</b></p>${cliq()}<p>${w("الطلب ما بيتأكد إلا لما تبعته على انستقرام مع صورة التحويل إذا دفعت كليك.","Your order is confirmed only after you send it on Instagram, with the transfer screenshot for CliQ.")}</p>${igLink()}`);
+ else if("order"in d)checkout();
  else if("alias"in d){navigator.clipboard?.writeText(ALIAS);b.textContent=w("انتسخ","Copied")}
  else if("retry"in d){PID=$("pid").value.trim();try{localStorage.lootakPid=PID}catch{}load()}
  else if("close"in d)$("d").close();
 });
-$("d").addEventListener("input",e=>{if(e.target.id=="nm")nm=e.target.value;if(e.target.name=="pay")pay=e.target.value});
-$("d").addEventListener("click",e=>{if(e.target.closest("[data-ig]"))navigator.clipboard?.writeText(orderMsg()).catch(()=>{})});
+$("d").addEventListener("input",e=>{if(e.target.id=="nm")nm=e.target.value;});
+$("d").addEventListener("click",e=>{if(e.target.closest("[data-ig]"))navigator.clipboard?.writeText(orderMsg(e.target.closest("[data-ig]").dataset.ig)).catch(()=>{})});
 $("q").oninput=$("sort").onchange=grid;
 $("cur").onchange=grid;
 ui();load();
