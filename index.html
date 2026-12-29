@@ -56,6 +56,7 @@ dialog:has(.pay){background:#fff;color:#17131f;border-radius:16px}
 .pay .m{border:1px solid #e52434;background:#fdf0f1;color:#e52434;font-weight:800;border-radius:10px;padding:14px;margin:8px 0}
 .pay .f{border-bottom:1px solid #e6e6ec;padding:10px 0}.pay .f b{display:block}.pay .al{display:flex;justify-content:space-between;align-items:center}
 .pay label{display:block;margin:14px 0}.pay input,.pay button,dialog:has(.pay) [data-close]{background:#fff;color:#17131f;border:1px solid #d9d9e0}
+.pay .f b{color:#17131f}
 </style>
 </head>
 <body>
@@ -137,7 +138,7 @@ function checkout(){
  show(`<div class="pay"><h2>${w("إتمام الطلب من الموقع","Checkout")}</h2><small>${w("حوّل المبلغ على كليك، وبعدها راسلنا عشان نتأكد ونسلمك طلبك.","Transfer with CliQ, then message us so we can confirm and deliver.")}</small><hr>
 <small>${w("المبلغ المطلوب تحويله","Amount to transfer")}</small><div class="amt" dir="ltr">${money(total())}</div><hr>
 <h3>${w("طريقة الدفع","Payment method")}</h3><div class="m">◉ CliQ</div><small>${w("رقم الطلب","Order no.")}: <span dir="ltr">${no}</span></small><hr>
-${f(w("اسم المستفيد","Beneficiary"),"Jamal Mohammad Khamees Alshareef")}${f(w("البنك","Bank"),w("بنك ريفلكت","Reflect"))}
+${f(w("اسم المستفيد","Beneficiary"),"JAMAL MOH'D KHAMIS AL SHARIF")}${f(w("البنك","Bank"),w("بنك ريفلكت","Reflect"))}
 <div class="f al"><div><small>${w("الاسم المستعار للتحويل","CliQ alias")}</small><b>${ALIAS}</b></div><button data-alias>${w("نسخ","Copy")}</button></div>
 <label>${w("اسم المحوّل (اختياري)","Sender name (optional)")}<input id="nm" value="${esc(nm)}"></label>
 <p><small>${w("الضغط على الزر ما بيأكد الدفع. بنتأكد من وصول المبلغ قبل التسليم. ابعت صورة الإيصال بمحادثة انستقرام، ورسالة الطلب بتنتسخ لحالها: الصقها هناك.","The button does not confirm payment. We check the money arrived before delivery. Attach the receipt in the Instagram chat and paste the copied order message.")}</small></p>
