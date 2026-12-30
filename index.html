@@ -89,7 +89,8 @@ html[dir=ltr] #secs{transform:translateX(-100%)}
 body.nav #secs,html[dir=ltr] body.nav #secs{transform:none}
 #secs .mh{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #242424;margin-bottom:24px;color:#b9b9c2;font-size:17px}
 #secs button[data-sec]{flex:none;background:none;border:0;border-bottom:1px solid #242424;border-radius:0;clip-path:none;padding:22px 8px;font-size:18px;font-weight:700;color:#fff;text-align:start}
-#secs button[aria-pressed=true]{background:none;color:#ffc400}
+#secs button[data-sec][aria-pressed=true]{background:none;color:#ffc400!important}
+#acc{display:none!important}
 #secs #close{padding:0;background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;clip-path:none}
 .psc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:4/3;background:linear-gradient(135deg,#2e73b8,#1a3d99);color:#fff;direction:ltr}
 .psc b{font-size:30px;font-weight:800;color:#fff}.psc small{color:#dbe6ff;letter-spacing:2px}
@@ -309,7 +310,7 @@ let sec="home";
 function grid(){
  {const n=S.cart.filter(ITEM).reduce((a,i)=>a+(S.qty?.[i]||1),0);$("cartB").setAttribute("aria-label",`${t().cart} (${n})`);$("cartB").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 12h11l2.6-9H6M9 20h.01M17 20h.01"/></svg>`+(n?`<em>${n}</em>`:"")}
  const ar=L=="ar";
- $("secs").innerHTML=`<div class="mh"><span>${ar?"القائمة الرئيسية":"Main menu"}</span><button id="close" aria-label="close">✕</button></div>`+[["home","الرئيسية","Home"],["pc","PC","PC"],["gift","Gift Card","Gift Cards"],["topup","شحن ألعاب","Game top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${sec==k}">${ar?a:e}</button>`).join("");
+ $("secs").innerHTML=`<div class="mh"><span>${ar?"القائمة الرئيسية":"Main menu"}</span><button id="close" aria-label="close">✕</button></div>`+[["home","الرئيسية","Home"],["pc","ألعاب الكمبيوتر","PC games"],["gift","بطاقات الهدايا","Gift Cards"],["topup","شحن الألعاب","Game top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${sec==k}">${ar?a:e}</button>`).join("")+`<button data-sec="login">${ar?"تسجيل الدخول":"Sign in"}</button>`;
  document.querySelector(".bar").style.display=sec=="pc"?"":"none";
  const cat=/^(ps|xb)/.test(sec)?"gift":sec.startsWith("tu_")?"topup":sec=="snap"?"apps":sec;
  $("cats").innerHTML=[["home","الرئيسية","Home"],["pc","PC","PC"],["gift","بطاقات","Gift cards"],["topup","شحن ألعاب","Top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${cat==k}">${ar?a:e}</button>`).join("");
@@ -407,6 +408,7 @@ document.addEventListener("click",e=>{
  else if("order"in d)checkout();
  else if(b.id=="menu")document.body.classList.add("nav");
  else if(b.id=="close")document.body.classList.remove("nav");
+ else if(d.sec=="login"){document.body.classList.remove("nav");$("acc").click()}
  else if(d.sec){sec=d.sec;document.body.classList.remove("nav");grid();scrollTo(0,0);const g=$("grid");g.classList.remove("in");void g.offsetWidth;g.classList.add("in")}
  else if("alias"in d){navigator.clipboard?.writeText(ALIAS);b.textContent=w("انتسخ","Copied")}
  else if("retry"in d){PID=$("pid").value.trim();try{localStorage.lootakPid=PID}catch{}load()}
@@ -622,14 +624,14 @@ button.psc{width:auto;padding:0}
 const KEY="AIzaSyDJMpffjzNDiwvdrZ6XZfrSrjqXCUQmI8Y";
 const $=i=>document.getElementById(i),msg=t=>$("lgm").textContent=t;
 let A,auth;
-const ready=(async()=>{
+let ready;const init=()=>ready||=(async()=>{
  if(KEY.startsWith("PASTE"))return;
  const V="https://www.gstatic.com/firebasejs/10.12.2/";
  const {initializeApp}=await import(V+"firebase-app.js");
  A=await import(V+"firebase-auth.js");
  auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
  auth.languageCode="ar";
- A.onAuthStateChanged(auth,u=>{if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
+ A.onAuthStateChanged(auth,u=>{try{u?localStorage.barqAuth=1:delete localStorage.barqAuth}catch{}if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
 
  // روابط الإيميل (استرجاع كلمة السر وتأكيد الإيميل)
  const q=new URLSearchParams(location.search),m=q.get("mode"),c=q.get("oobCode");
@@ -646,9 +648,10 @@ const ready=(async()=>{
      try{await A.confirmPasswordReset(auth,c,p);await A.signOut(auth);clean();show(false);msg("تغيّرت كلمة السر، سجّل دخول")}catch(x){fail(x)}}}
   }catch(x){clean();bad()}
  }
-})().catch(e=>msg("صار خطأ: "+(e.code||e.message)));
+})().catch(e=>{ready=null;msg("صار خطأ: "+(e.code||e.message))});
 const need=()=>auth?true:(msg("تسجيل الدخول لسا مش مفعّل"),false);
-$("acc").onclick=()=>$("lg").showModal();
+$("acc").onclick=()=>{$("lg").showModal();init()};
+try{if(localStorage.barqAuth||new URLSearchParams(location.search).get("oobCode"))init()}catch{}
 $("lgx").onclick=()=>$("lg").close();
 const ER={"auth/email-already-in-use":"هذا الإيميل إله حساب، اكبس دخول","auth/invalid-credential":"الإيميل أو كلمة السر غلط","auth/weak-password":"كلمة السر لازم 6 خانات على الأقل","auth/invalid-email":"الإيميل مش صحيح","auth/operation-not-allowed":"هاي الطريقة لسا مش مفعّلة"};
 const fail=x=>msg(ER[x.code]||"صار خطأ: "+x.code);
@@ -674,6 +677,19 @@ $("lgf").onsubmit=async ev=>{ev.preventDefault();if(!need())return;
 $("lg").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(!need())return;
  A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(x=>msg("صار خطأ: "+x.code))});
 $("lgo").onclick=()=>A.signOut(auth);
+</script>
+<style>#top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px 14px}#top[hidden]{display:none}main{min-height:75vh}#top h2{margin:0;font-size:22px}#top button{min-height:44px;padding:0 18px;background:#121212;color:#fff;border:1px solid #242424;border-radius:10px;font-weight:700}</style>
+<script>
+(()=>{
+const T={pc:["ألعاب الكمبيوتر","PC games"],gift:["بطاقات الهدايا","Gift cards"],topup:["شحن الألعاب","Game top-up"],apps:["الاشتراكات","Subscriptions"],settings:["الإعدادات","Settings"]};
+const top=document.createElement("div");top.id="top";top.hidden=true;
+($("settings")).before(top);
+const draw=grid;
+grid=function(...a){draw.apply(this,a);const n=T[sec],i=L=="ar"?0:1;top.hidden=!n;
+ if(n)top.innerHTML=`<h2>${n[i]}</h2><button data-sec="home">${i?"Back":"رجوع"}</button>`};
+$("q").oninput=$("sort").onchange=$("cur").onchange=()=>grid();
+grid();
+})();
 </script>
 </body>
 </html>
