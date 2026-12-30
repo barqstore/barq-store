@@ -666,11 +666,11 @@ $("lgn").onclick=()=>mode(view=="in"?"up":"in");
 $("lgr").onclick=()=>mode("re");
 $("lgf").onsubmit=async ev=>{ev.preventDefault();if(!need())return;
  const e=$("lge").value.trim(),p=$("lgp").value;
- if(view=="re"){try{await A.sendPasswordResetEmail(auth,e);msg("إذا الإيميل مسجّل، رح يوصلك رابط لتغيير كلمة السر (افحص الـ Spam)")}catch(x){fail(x)}return}
- if(view=="in"){try{const c=await A.signInWithEmailAndPassword(auth,e,p);if(!c.user.emailVerified){await A.sendEmailVerification(c.user).catch(()=>{});await A.signOut(auth);msg("أكّد إيميلك أولاً من الرابط اللي وصلك (افحص الـ Spam)")}}catch(x){fail(x)}return}
+ if(view=="re"){try{await A.sendPasswordResetEmail(auth,e,{url:location.origin+location.pathname});msg("إذا الإيميل مسجّل، رح يوصلك رابط لتغيير كلمة السر (افحص الـ Spam)")}catch(x){fail(x)}return}
+ if(view=="in"){try{const c=await A.signInWithEmailAndPassword(auth,e,p);if(!c.user.emailVerified){await A.sendEmailVerification(c.user,{url:location.origin+location.pathname}).catch(()=>{});await A.signOut(auth);msg("أكّد إيميلك أولاً من الرابط اللي وصلك (افحص الـ Spam)")}}catch(x){fail(x)}return}
  if(p!==$("lgp2").value)return msg("كلمتا السر مش متطابقتين");
  const n=$("lgfn").value.trim();if(!n)return msg("اكتب اسمك");
- try{const c=await A.createUserWithEmailAndPassword(auth,e,p);await A.updateProfile(c.user,{displayName:n});await A.sendEmailVerification(c.user);await A.signOut(auth);$("lgf").reset();mode("in");msg("بعتنالك رابط تأكيد على "+e+"، اكبس عليه وبعدين سجّل دخول (افحص الـ Spam)")}catch(x){fail(x)}};
+ try{const c=await A.createUserWithEmailAndPassword(auth,e,p);await A.updateProfile(c.user,{displayName:n});await A.sendEmailVerification(c.user,{url:location.origin+location.pathname});await A.signOut(auth);$("lgf").reset();mode("in");msg("بعتنالك رابط تأكيد على "+e+"، اكبس عليه وبعدين سجّل دخول (افحص الـ Spam)")}catch(x){fail(x)}};
 $("lg").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(!need())return;
  A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(x=>msg("صار خطأ: "+x.code))});
 $("lgo").onclick=()=>A.signOut(auth);
