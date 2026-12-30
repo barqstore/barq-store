@@ -605,10 +605,12 @@ button.psc{width:auto;padding:0}
 #lg .s{display:flex;justify-content:center;gap:14px}
 #lg .s button{width:56px;height:56px;border-radius:50%;background:#374151;border:0;color:#fff;font:800 22px sans-serif}
 #lg [hidden]{display:none}
+#lg .k{width:100%;margin-top:8px;background:none;border:1px solid #374151;color:#fff}
+#lg .s button{border-radius:50%!important}
 </style>
 <dialog id="lg" dir="rtl">
 <div class="t"><span>تسجيل الدخول</span><button id="lgx" aria-label="إغلاق">✕</button></div>
-<form id="lgf"><label for="lge">البريد الإلكتروني</label><input id="lge" type="email" dir="ltr" placeholder="your@email.com" required><button class="m">دخول</button></form>
+<form id="lgf"><label for="lge">البريد الإلكتروني</label><input id="lge" type="email" dir="ltr" placeholder="your@email.com" required><label for="lgp" style="display:block;margin-top:10px">كلمة السر</label><input id="lgp" type="password" dir="ltr" minlength="6" autocomplete="current-password" required><button class="m">دخول</button><button type="button" id="lgn" class="k">إنشاء حساب جديد</button><button type="button" id="lgr" class="k">نسيت كلمة السر؟</button></form>
 <div id="lgs"><div class="or">أو تابع باستخدام</div><div class="s" dir="ltr">
 <button data-p="google" aria-label="Google" style="color:#4285f4">G</button>
 <button data-p="facebook" aria-label="Facebook" style="background:#1877f2">f</button>
@@ -628,17 +630,15 @@ const ready=(async()=>{
  A=await import(V+"firebase-auth.js");
  auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
  A.onAuthStateChanged(auth,u=>{$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
- if(A.isSignInWithEmailLink(auth,location.href)){
-  let e;try{e=localStorage.barqEmail}catch{}
-  e=e||prompt("أكد بريدك الإلكتروني");
-  if(e){await A.signInWithEmailLink(auth,e,location.href);history.replaceState(null,"",location.pathname)}
- }
 })().catch(e=>msg("صار خطأ: "+(e.code||e.message)));
 const need=()=>auth?true:(msg("تسجيل الدخول لسا مش مفعّل"),false);
 $("acc").onclick=()=>$("lg").showModal();
 $("lgx").onclick=()=>$("lg").close();
-$("lgf").onsubmit=async ev=>{ev.preventDefault();if(!need())return;const e=$("lge").value.trim();
- try{await A.sendSignInLinkToEmail(auth,e,{url:location.origin+location.pathname,handleCodeInApp:true});try{localStorage.barqEmail=e}catch{}msg("بعتنالك رابط الدخول على إيميلك")}catch(x){msg("صار خطأ: "+x.code)}};
+const ER={"auth/email-already-in-use":"هذا الإيميل إله حساب، اكبس دخول","auth/invalid-credential":"الإيميل أو كلمة السر غلط","auth/weak-password":"كلمة السر لازم 6 خانات على الأقل","auth/invalid-email":"الإيميل مش صحيح","auth/operation-not-allowed":"هاي الطريقة لسا مش مفعّلة"};
+const fail=x=>msg(ER[x.code]||"صار خطأ: "+x.code);
+$("lgf").onsubmit=ev=>{ev.preventDefault();if(need())A.signInWithEmailAndPassword(auth,$("lge").value.trim(),$("lgp").value).catch(fail)};
+$("lgn").onclick=()=>{if($("lgf").reportValidity()&&need())A.createUserWithEmailAndPassword(auth,$("lge").value.trim(),$("lgp").value).catch(fail)};
+$("lgr").onclick=()=>{if($("lge").reportValidity()&&need())A.sendPasswordResetEmail(auth,$("lge").value.trim()).then(()=>msg("إذا الإيميل مسجّل، رح يوصلك رابط")).catch(fail)};
 $("lg").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(!need())return;const p=b.dataset.p;
  A.signInWithPopup(auth,p=="google"?new A.GoogleAuthProvider():p=="facebook"?new A.FacebookAuthProvider():new A.OAuthProvider("apple.com")).catch(x=>msg("صار خطأ: "+x.code))});
 $("lgo").onclick=()=>A.signOut(auth);
