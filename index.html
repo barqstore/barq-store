@@ -627,6 +627,7 @@ const ready=(async()=>{
  const {initializeApp}=await import(V+"firebase-app.js");
  A=await import(V+"firebase-auth.js");
  auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
+ auth.languageCode="ar";
  A.onAuthStateChanged(auth,u=>{if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
 })().catch(e=>msg("صار خطأ: "+(e.code||e.message)));
 const need=()=>auth?true:(msg("تسجيل الدخول لسا مش مفعّل"),false);
