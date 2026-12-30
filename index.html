@@ -307,10 +307,11 @@ const ITEM=i=>XS[i]||XK[i]||XA[i]||BH[i]||OM[i]||QA[i]||KW[i]||TR[i]||SA[i]||AE[
 const price=g=>{const u=up(conv(g.us||0));return `<span dir="ltr" style="justify-self:start">`+(u>ours(g)?`<s>${money(u)}</s> `:"")+`<b>${money(ours(g))}</b></span>`};
 const cover=(g,i)=>`<button class="cover" data-open="${i}"><img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy"></button>`;
 let sec="home";
+const localStorage_name=()=>{if(window.USER!==undefined)return window.USER;try{const n=localStorage.barqAuth;return n&&n!="1"?n:""}catch{return ""}};
 function grid(){
  {const n=S.cart.filter(ITEM).reduce((a,i)=>a+(S.qty?.[i]||1),0);$("cartB").setAttribute("aria-label",`${t().cart} (${n})`);$("cartB").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 12h11l2.6-9H6M9 20h.01M17 20h.01"/></svg>`+(n?`<em>${n}</em>`:"")}
  const ar=L=="ar";
- $("secs").innerHTML=`<div class="mh"><span>${ar?"القائمة الرئيسية":"Main menu"}</span><button id="close" aria-label="close">✕</button></div>`+[["home","الرئيسية","Home"],["pc","ألعاب الكمبيوتر","PC games"],["gift","بطاقات الهدايا","Gift Cards"],["topup","شحن الألعاب","Game top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${sec==k}">${ar?a:e}</button>`).join("")+`<button data-sec="login">${ar?"تسجيل الدخول":"Sign in"}</button>`;
+ $("secs").innerHTML=`<div class="mh"><span>${ar?"القائمة الرئيسية":"Main menu"}</span><button id="close" aria-label="close">✕</button></div>`+[["home","الرئيسية","Home"],["pc","ألعاب الكمبيوتر","PC games"],["gift","بطاقات الهدايا","Gift Cards"],["topup","شحن الألعاب","Game top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${sec==k}">${ar?a:e}</button>`).join("")+`<button data-sec="login">${localStorage_name()?(ar?"حسابي: ":"My account: ")+esc(localStorage_name()):ar?"تسجيل الدخول":"Sign in"}</button>`;
  document.querySelector(".bar").style.display=sec=="pc"?"":"none";
  const cat=/^(ps|xb)/.test(sec)?"gift":sec.startsWith("tu_")?"topup":sec=="snap"?"apps":sec;
  $("cats").innerHTML=[["home","الرئيسية","Home"],["pc","PC","PC"],["gift","بطاقات","Gift cards"],["topup","شحن ألعاب","Top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${cat==k}">${ar?a:e}</button>`).join("");
@@ -631,7 +632,7 @@ let ready;const init=()=>ready||=(async()=>{
  A=await import(V+"firebase-auth.js");
  auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
  auth.languageCode="ar";
- A.onAuthStateChanged(auth,u=>{try{u?localStorage.barqAuth=1:delete localStorage.barqAuth}catch{}if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
+ A.onAuthStateChanged(auth,u=>{window.USER=u?(u.displayName||u.email.split("@")[0]):"";try{u?localStorage.barqAuth=window.USER:delete localStorage.barqAuth}catch{}window.grid();if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
 
  // روابط الإيميل (استرجاع كلمة السر وتأكيد الإيميل)
  const q=new URLSearchParams(location.search),m=q.get("mode"),c=q.get("oobCode");
@@ -651,7 +652,7 @@ let ready;const init=()=>ready||=(async()=>{
 })().catch(e=>{ready=null;msg("صار خطأ: "+(e.code||e.message))});
 const need=()=>auth?true:(msg("تسجيل الدخول لسا مش مفعّل"),false);
 $("acc").onclick=()=>{$("lg").showModal();init()};
-try{if(localStorage.barqAuth||new URLSearchParams(location.search).get("oobCode"))init()}catch{}
+try{if(location.hostname.endsWith(".github.io")||localStorage.barqAuth||new URLSearchParams(location.search).get("oobCode"))init()}catch{}
 $("lgx").onclick=()=>$("lg").close();
 const ER={"auth/email-already-in-use":"هذا الإيميل إله حساب، اكبس دخول","auth/invalid-credential":"الإيميل أو كلمة السر غلط","auth/weak-password":"كلمة السر لازم 6 خانات على الأقل","auth/invalid-email":"الإيميل مش صحيح","auth/operation-not-allowed":"هاي الطريقة لسا مش مفعّلة"};
 const fail=x=>msg(ER[x.code]||"صار خطأ: "+x.code);
