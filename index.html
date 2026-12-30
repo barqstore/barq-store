@@ -606,15 +606,13 @@ button.psc{width:auto;padding:0}
 #lg .s button{width:56px;height:56px;border-radius:50%;background:#374151;border:0;color:#fff;font:800 22px sans-serif}
 #lg [hidden]{display:none}
 #lg .k{width:100%;margin-top:8px;background:none;border:1px solid #374151;color:#fff}
-#lg .s button{border-radius:50%!important}
+#lg .s button{width:100%!important;height:48px!important;border-radius:10px!important;background:#fff!important;color:#111!important;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px!important;font-weight:700!important}
 </style>
 <dialog id="lg" dir="rtl">
-<div class="t"><span>تسجيل الدخول</span><button id="lgx" aria-label="إغلاق">✕</button></div>
-<form id="lgf"><label for="lge">البريد الإلكتروني</label><input id="lge" type="email" dir="ltr" placeholder="your@email.com" required><label for="lgp" style="display:block;margin-top:10px">كلمة السر</label><input id="lgp" type="password" dir="ltr" minlength="6" autocomplete="current-password" required><button class="m">دخول</button><button type="button" id="lgn" class="k">إنشاء حساب جديد</button><button type="button" id="lgr" class="k">نسيت كلمة السر؟</button></form>
+<div class="t"><span id="lgh">تسجيل الدخول</span><button id="lgx" aria-label="إغلاق">✕</button></div>
+<form id="lgf"><div class="x" hidden><label for="lgfn">الاسم الكامل</label><input id="lgfn" autocomplete="name" maxlength="60"></div><label for="lge">البريد الإلكتروني</label><input id="lge" type="email" dir="ltr" placeholder="your@email.com" required><div id="lgpw"><label for="lgp" style="display:block;margin-top:10px">كلمة السر</label><input id="lgp" type="password" dir="ltr" minlength="6" autocomplete="current-password" required></div><div class="x" hidden><label for="lgp2" style="display:block;margin-top:10px">تأكيد كلمة السر</label><input id="lgp2" type="password" dir="ltr" autocomplete="new-password"></div><button class="m" id="lgsub">دخول</button><button type="button" id="lgn" class="k">إنشاء حساب جديد</button><button type="button" id="lgr" class="k">نسيت كلمة السر؟</button></form>
 <div id="lgs"><div class="or">أو تابع باستخدام</div><div class="s" dir="ltr">
-<button data-p="google" aria-label="Google" style="color:#4285f4">G</button>
-<button data-p="facebook" aria-label="Facebook" style="background:#1877f2">f</button>
-<button data-p="apple" aria-label="Apple"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.500-2.600-1.700-3.200-1.700-1.400-.1-2.600.8-3.300.8s-1.700-.8-2.900-.8c-1.500 0-2.800.9-3.600 2.200-1.500 2.600-.4 6.600 1.1 8.700.7 1.100 1.600 2.300 2.700 2.200 1.100 0 1.500-.7 2.800-.7s1.700.7 2.900.7 1.900-1.100 2.600-2.100c.8-1.200 1.200-2.400 1.200-2.400s-2.200-.9-2.200-3.500zM14.3 6c.6-.7 1-1.700.9-2.700-.9 0-1.900.6-2.500 1.300-.6.6-1.100 1.600-.9 2.600 1 .1 1.900-.5 2.500-1.200z"/></svg></button></div></div>
+<button data-p="google" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600l8-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><span>المتابعة باستخدام Google</span></button></div></div>
 <button id="lgo" class="m" hidden>تسجيل الخروج</button>
 <p id="lgm" role="status"></p>
 </dialog>
@@ -629,18 +627,34 @@ const ready=(async()=>{
  const {initializeApp}=await import(V+"firebase-app.js");
  A=await import(V+"firebase-auth.js");
  auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
- A.onAuthStateChanged(auth,u=>{$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
+ A.onAuthStateChanged(auth,u=>{if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
 })().catch(e=>msg("صار خطأ: "+(e.code||e.message)));
 const need=()=>auth?true:(msg("تسجيل الدخول لسا مش مفعّل"),false);
 $("acc").onclick=()=>$("lg").showModal();
 $("lgx").onclick=()=>$("lg").close();
 const ER={"auth/email-already-in-use":"هذا الإيميل إله حساب، اكبس دخول","auth/invalid-credential":"الإيميل أو كلمة السر غلط","auth/weak-password":"كلمة السر لازم 6 خانات على الأقل","auth/invalid-email":"الإيميل مش صحيح","auth/operation-not-allowed":"هاي الطريقة لسا مش مفعّلة"};
 const fail=x=>msg(ER[x.code]||"صار خطأ: "+x.code);
-$("lgf").onsubmit=ev=>{ev.preventDefault();if(need())A.signInWithEmailAndPassword(auth,$("lge").value.trim(),$("lgp").value).catch(fail)};
-$("lgn").onclick=()=>{if($("lgf").reportValidity()&&need())A.createUserWithEmailAndPassword(auth,$("lge").value.trim(),$("lgp").value).catch(fail)};
-$("lgr").onclick=()=>{if($("lge").reportValidity()&&need())A.sendPasswordResetEmail(auth,$("lge").value.trim()).then(()=>msg("إذا الإيميل مسجّل، رح يوصلك رابط")).catch(fail)};
-$("lg").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(!need())return;const p=b.dataset.p;
- A.signInWithPopup(auth,p=="google"?new A.GoogleAuthProvider():p=="facebook"?new A.FacebookAuthProvider():new A.OAuthProvider("apple.com")).catch(x=>msg("صار خطأ: "+x.code))});
+let view="in";
+function mode(v){view=v;msg("");const up=v=="up",re=v=="re";
+ $("lg").querySelectorAll(".x").forEach(d=>d.hidden=!up);
+ $("lgfn").required=$("lgp2").required=up;
+ $("lgpw").hidden=re;$("lgp").required=!re;
+ $("lgp").autocomplete=up?"new-password":"current-password";
+ $("lgh").textContent=up?"إنشاء حساب":re?"استرجاع كلمة السر":"تسجيل الدخول";
+ $("lgsub").textContent=up?"إنشاء الحساب":re?"إرسال رابط الاسترجاع":"دخول";
+ $("lgn").textContent=v=="in"?"إنشاء حساب جديد":"رجوع لتسجيل الدخول";
+ $("lgr").hidden=v!="in";$("lgs").hidden=re}
+$("lgn").onclick=()=>mode(view=="in"?"up":"in");
+$("lgr").onclick=()=>mode("re");
+$("lgf").onsubmit=async ev=>{ev.preventDefault();if(!need())return;
+ const e=$("lge").value.trim(),p=$("lgp").value;
+ if(view=="re"){try{await A.sendPasswordResetEmail(auth,e);msg("إذا الإيميل مسجّل، رح يوصلك رابط لتغيير كلمة السر (افحص الـ Spam)")}catch(x){fail(x)}return}
+ if(view=="in"){try{const c=await A.signInWithEmailAndPassword(auth,e,p);if(!c.user.emailVerified){await A.sendEmailVerification(c.user).catch(()=>{});await A.signOut(auth);msg("أكّد إيميلك أولاً من الرابط اللي وصلك (افحص الـ Spam)")}}catch(x){fail(x)}return}
+ if(p!==$("lgp2").value)return msg("كلمتا السر مش متطابقتين");
+ const n=$("lgfn").value.trim();if(!n)return msg("اكتب اسمك");
+ try{const c=await A.createUserWithEmailAndPassword(auth,e,p);await A.updateProfile(c.user,{displayName:n});await A.sendEmailVerification(c.user);await A.signOut(auth);$("lgf").reset();mode("in");msg("بعتنالك رابط تأكيد على "+e+"، اكبس عليه وبعدين سجّل دخول (افحص الـ Spam)")}catch(x){fail(x)}};
+$("lg").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(!need())return;
+ A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(x=>msg("صار خطأ: "+x.code))});
 $("lgo").onclick=()=>A.signOut(auth);
 </script>
 </body>
