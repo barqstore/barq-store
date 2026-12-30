@@ -2,14 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<title>BARQ STORE | برق: بطاقات رقمية وألعاب وشحن</title>
+<meta name="description" content="بطاقات هدايا رقمية، ألعاب PC، شحن ألعاب واشتراكات بالدينار الأردني. الدفع عبر CliQ.">
+<meta property="og:title" content="BARQ STORE | برق"><meta property="og:description" content="عالمك الرقمي يبدأ من هنا"><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090d'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='21' font-weight='800' text-anchor='middle' fill='%23ffc400'%3EB%3C/text%3E%3C/svg%3E">
-<title>BARQ Store</title>
 <meta name="claude:search" content="BARQ Store is a demo Arabic and English storefront for PC games on Steam. Visitors search, filter and sort games, keep favorites, fill a cart, pay by CliQ and order through Instagram. Dark purple and blue design.">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#101011">
+<meta name="theme-color" content="#080808">
 <style>
-:root{color-scheme:dark;--bg:#101011;--card:#1a1a1c;--line:#2e2e32;--text:#fff;--mute:#a5a5ad;--v:#ffc400;--c:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#080808;--card:#121212;--line:#242424;--text:#fff;--mute:#A1A1AA;--v:#ffc400;--c:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font:300 15px/1.7 "Alexandria",sans-serif}
@@ -23,7 +25,7 @@ button{cursor:pointer}button:hover{border-color:var(--c)}
 .hero{position:relative;overflow:hidden;margin:16px 0;min-height:250px;display:flex;align-items:flex-end;border-radius:20px;border:1px solid var(--line);background:#161618}
 #wall{position:absolute;inset:-60px -40px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;transform:rotate(-8deg);direction:ltr}
 #wall img{width:100%;aspect-ratio:460/215;object-fit:cover;border-radius:8px;display:block}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#101011 12%,#101011e0 45%,#10101140)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#080808 12%,#080808e0 45%,#08080840)}
 .ht{position:relative;z-index:1;padding:22px 18px}
 h1{font-size:clamp(30px,7vw,52px);line-height:1.35}
 .ht p{color:var(--c);font-weight:500}
@@ -54,11 +56,11 @@ dialog{border-radius:2px;border-top:4px solid var(--v)}
 dialog:has(.pay){background:#fff;color:#17131f;border-radius:16px}
 .pay small{display:block;color:#6b6b75}.pay hr{border:0;border-top:1px solid #e6e6ec;margin:14px 0}
 .pay .amt{font-size:36px;font-weight:800;color:#ffc400;text-align:left}
-.pay .m{border:1px solid #ffc400;background:#fff7dc;color:#ffc400;font-weight:800;border-radius:10px;padding:14px;margin:8px 0}
+.pay .m{border:1px solid #ffc400;background:#2a2208;color:#ffc400;font-weight:800;border-radius:10px;padding:14px;margin:8px 0}
 .pay .f{border-bottom:1px solid #e6e6ec;padding:10px 0}.pay .f b{display:block}.pay .al{display:flex;justify-content:space-between;align-items:center}
 .pay label{display:block;margin:14px 0}.pay input,.pay button,dialog:has(.pay) [data-close]{background:#fff;color:#17131f;border:1px solid #d9d9e0}
 .pay .f b{color:#17131f}
-.ig.or{background:#f26a00}
+.ig.or{background:#ffc400}
 html[dir=rtl] .pay .f b{text-align:right}
 html[dir=ltr] .pay .f b{text-align:left}
 #menu{font-size:20px;line-height:1;padding:8px 12px}
@@ -67,7 +69,7 @@ html[dir=ltr] .pay .f b{text-align:left}
 #shade{position:fixed;inset:0;background:#000a;z-index:20;display:none}
 body.nav #secs{visibility:visible}body.nav #shade{display:block}
 header #menu{position:static;background:none;border:0;padding:0;margin:0;margin-inline-end:-2px;width:30px;height:32px;font-size:28px;line-height:32px;color:#fff;flex:none}
-#secs{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;width:170px;padding:8px;gap:4px;border:1px solid #2e2e32;border-top:3px solid #ffc400;inset-inline-start:12px}
+#secs{top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;width:170px;padding:8px;gap:4px;border:1px solid #242424;border-top:3px solid #ffc400;inset-inline-start:12px}
 #secs button{padding:9px 10px;font-size:14px}
 .brand{display:flex;align-items:center;gap:8px;margin-inline-end:auto}
 header{gap:6px}header>button,header>select{padding:6px;font-size:14px}
@@ -82,11 +84,11 @@ body.nav #shade{opacity:1;pointer-events:auto}
 #grid{animation:none}#grid.in{animation:in .22s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-#secs{top:0;bottom:0;inset-inline-start:0;width:80vw;max-width:360px;padding:env(safe-area-inset-top,0px) 16px 20px;gap:0;overflow-y:auto;border:0;background:#101011;transform:translateX(100%)}
+#secs{top:0;bottom:0;inset-inline-start:0;width:80vw;max-width:360px;padding:env(safe-area-inset-top,0px) 16px 20px;gap:0;overflow-y:auto;border:0;background:#080808;transform:translateX(100%)}
 html[dir=ltr] #secs{transform:translateX(-100%)}
 body.nav #secs,html[dir=ltr] body.nav #secs{transform:none}
-#secs .mh{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #2e2e32;margin-bottom:24px;color:#b9b9c2;font-size:17px}
-#secs button[data-sec]{flex:none;background:none;border:0;border-bottom:1px solid #2e2e32;border-radius:0;clip-path:none;padding:22px 8px;font-size:18px;font-weight:700;color:#fff;text-align:start}
+#secs .mh{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #242424;margin-bottom:24px;color:#b9b9c2;font-size:17px}
+#secs button[data-sec]{flex:none;background:none;border:0;border-bottom:1px solid #242424;border-radius:0;clip-path:none;padding:22px 8px;font-size:18px;font-weight:700;color:#fff;text-align:start}
 #secs button[aria-pressed=true]{background:none;color:#ffc400}
 #secs #close{padding:0;background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;clip-path:none}
 .psc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:4/3;background:linear-gradient(135deg,#2e73b8,#1a3d99);color:#fff;direction:ltr}
@@ -98,11 +100,11 @@ body.nav #secs,html[dir=ltr] body.nav #secs{transform:none}
 button.tu{padding:0;overflow:hidden;background:#161618;border:0;border-bottom:4px solid #ffc400}.tu img,img.tup{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.tu b{display:block;padding:10px;color:#fff;font-size:17px}
 
 /* ===== تحسين التصميم ===== */
-:root{--bg:#101011;--card:#1a1a1c;--line:#2e2e32;--mute:#9a9eab}
+:root{--bg:#080808;--card:#121212;--line:#242424;--mute:#9a9eab}
 html{scroll-behavior:smooth}
 body{background:radial-gradient(900px 420px at 50% -120px,#ffc40024,transparent 70%),var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 main{max-width:1120px;padding:0 16px 32px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin-inline:-16px;padding:14px 16px;background:#101011e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin-inline:-16px;padding:14px 16px;background:#080808e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 button,input,select{border-radius:10px;min-height:42px;transition:border-color .15s,background-color .15s,filter .15s,transform .1s}
 input,select{background:#161618}
 input:focus,select:focus{border-color:#ffc400}
@@ -160,9 +162,9 @@ html[dir=rtl] #how [lang=en],html[dir=ltr] #how [lang=ar]{display:none}
 
 .go,[data-add],#cats button[aria-pressed=true],#grid p>button[data-sec][aria-pressed=true],#secs button.go{color:#ffffff}
 .pay .amt{color:#8a6100}
-.pay .m{border-color:#d9a200;background:#fff7dc;color:#7a5600}
+.pay .m{border-color:#d9a200;background:#2a2208;color:#7a5600}
 
-.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0;margin:16px 0;padding:28px 22px;border:1px solid #2e2e32;border-radius:18px;clip-path:none;background:#161618}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0;margin:16px 0;padding:28px 22px;border:1px solid #242424;border-radius:18px;clip-path:none;background:#161618}
 .hero::after{content:none}
 .hero .ht{padding:0;max-width:520px}
 .hero h1{font-size:clamp(24px,6vw,40px);font-weight:700;line-height:1.45;color:#fff}
@@ -176,13 +178,13 @@ html[dir=rtl] #how [lang=en],html[dir=ltr] #how [lang=ar]{display:none}
 @media(min-width:700px){.stack{display:block}.hero{padding:44px 40px}}
 #tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 #tiles[hidden],#trust[hidden]{display:none}
-#tiles button{display:flex;align-items:center;gap:12px;text-align:start;min-height:68px;padding:12px;border-radius:14px;background:#1a1a1c;border:1px solid #2e2e32}
+#tiles button{display:flex;align-items:center;gap:12px;text-align:start;min-height:68px;padding:12px;border-radius:14px;background:#121212;border:1px solid #242424}
 #tiles button:hover{border-color:#ffc400}
 #tiles svg{width:26px;height:26px;flex:none;fill:none;stroke:#ffc400;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #tiles b{font-size:13.5px;font-weight:500;line-height:1.5}
-#trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;list-style:none;padding:16px 0;margin:6px 0 18px;border-bottom:1px solid #2e2e32;color:var(--mute);font-size:12px}
+#trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;list-style:none;padding:16px 0;margin:6px 0 18px;border-bottom:1px solid #242424;color:var(--mute);font-size:12px}
 #trust li::before{content:"✓ ";color:#ffc400}
-#cats{gap:20px;border-bottom:1px solid #2e2e32;padding:6px 0 0}
+#cats{gap:20px;border-bottom:1px solid #242424;padding:6px 0 0}
 #cats button,#cats button[aria-pressed=true]{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:4px 2px;color:var(--mute)}
 #cats button[aria-pressed=true]{border-bottom-color:#ffc400;color:#fff}
 .foot a{display:block;margin-top:12px;color:#ffc400;text-decoration:none;font-weight:500}
@@ -195,10 +197,10 @@ html[dir=rtl] :is(.hero,#tiles,#trust) [lang=en],html[dir=ltr] :is(.hero,#tiles,
 [aria-label="BARQ"],[aria-label="BARQ"] span,.foot strong{color:#ffc400!important}
 #cartB{position:relative;flex:none;width:46px;height:42px;padding:0;display:grid;place-items:center;clip-path:none;border-radius:12px}
 #cartB svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#cartB em{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;border-radius:99px;background:#fff;color:#101011;font:700 11px/20px "Alexandria",sans-serif;font-style:normal;pointer-events:none}
+#cartB em{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;border-radius:99px;background:#fff;color:#080808;font:700 11px/20px "Alexandria",sans-serif;font-style:normal;pointer-events:none}
 #settings{max-width:520px;margin:18px auto}#settings[hidden]{display:none}
 #settings h2{margin:0 0 14px}
-#settings div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;margin-bottom:10px;background:#1a1a1c;border:1px solid #2e2e32;border-radius:14px}
+#settings div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;margin-bottom:10px;background:#121212;border:1px solid #242424;border-radius:14px}
 #settings b{font-size:15px;font-weight:500}
 #settings button,#settings select{min-width:120px}
 html[dir=rtl] #settings [lang=en],html[dir=ltr] #settings [lang=ar]{display:none}
@@ -215,7 +217,7 @@ header .brand [aria-label="BARQ"]::before{content:none}
 .sh button,.foot a,#trust li::before,#how li::before{color:#ffc400}
 #tiles svg{stroke:#ffc400}
 .stack i:nth-child(3){color:#fff}
-.pay .amt{color:#8a6100}.pay .m{border-color:#d9a200;background:#fff7dc;color:#7a5600}
+.pay .amt{color:#8a6100}.pay .m{border-color:#d9a200;background:#2a2208;color:#7a5600}
 
 /* حركات */
 .go,[data-add]{background:#ffc400;clip-path:none;border-radius:12px}
@@ -231,31 +233,31 @@ header .brand [aria-label="BARQ"]::before{content:none}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-.go,[data-add],#cats button[aria-pressed=true],#grid p>button[data-sec][aria-pressed=true],#secs button.go,#secs [aria-pressed=true],.stack i:nth-child(3){color:#101011}
+.go,[data-add],#cats button[aria-pressed=true],#grid p>button[data-sec][aria-pressed=true],#secs button.go,#secs [aria-pressed=true],.stack i:nth-child(3){color:#080808}
 #cats button[aria-pressed=true]{color:#fff}
 #secs button[data-sec][aria-pressed=true]{color:#ffc400}
-.go:focus-visible,[data-add]:focus-visible{outline-color:#101011}
+.go:focus-visible,[data-add]:focus-visible{outline-color:#080808}
 .pay .amt,.pay .m{color:#8a6100}
 
 </style>
 </head>
 <body>
 <main>
-<header><span class="brand"><button id="menu" aria-label="الأقسام">☰</button><div dir="ltr" role="img" aria-label="BARQ" style="font:800 26px/1 Alexandria,sans-serif;letter-spacing:2px">BA<svg class="lb" viewBox="0 0 24 44" aria-hidden="true"><path d="M17 0 1 27h11l-5 17 16-27H12z"/></svg>RQ</div></span><button id="cartB" class="go"></button></header>
+<header><span class="brand"><button id="menu" aria-label="الأقسام">☰</button><div dir="ltr" role="img" aria-label="BARQ" style="font:800 26px/1 Alexandria,sans-serif;letter-spacing:2px">BA<svg class="lb" viewBox="0 0 24 44" aria-hidden="true"><path d="M17 0 1 27h11l-5 17 16-27H12z"/></svg>RQ</div></span><button id="acc" aria-label="تسجيل الدخول">👤</button><button id="cartB" class="go"></button></header>
 <nav id="cats" aria-label="Sections"></nav>
 <section class="hero"><div id="wall" hidden></div><span id="h" hidden></span><span id="p" hidden></span>
-<div class="ht"><h1><span lang="ar">متجرك للألعاب والبطاقات الرقمية</span><span lang="en">Your store for games and digital cards</span></h1><p><span lang="ar">بطاقات هدايا، شحن ألعاب، ألعاب PC واشتراكات.</span><span lang="en">Gift cards, game top-ups, PC games and subscriptions.</span></p>
-<button class="go" data-sec="gift"><span lang="ar">تسوق بطاقات الهدايا</span><span lang="en">Shop gift cards</span></button></div>
+<div class="ht"><h1><span lang="ar">عالمك الرقمي يبدأ من هنا</span><span lang="en">Your digital world starts here</span></h1><p><span lang="ar">كل ما تحتاجه من بطاقات رقمية، ألعاب، شحن واشتراكات في مكان واحد.</span><span lang="en">Digital cards, games, top-ups and subscriptions in one place.</span></p>
+<div class="cta"><button class="go" data-sec="gift"><span lang="ar">تسوق الآن</span><span lang="en">Shop now</span></button><a href="https://ig.me/m/barq_storejo" target="_blank" rel="noopener"><span lang="ar">تواصل معنا</span><span lang="en">Contact us</span></a></div></div>
 <div class="stack" aria-hidden="true"><i>Xbox</i><i>PlayStation</i><i>BARQ</i></div></section>
 <div id="tiles"><button data-sec="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3zM2 6h20v3H2zM12 6v14M12 6C9 1 5 4 8 6M12 6c3-5 7-2 4 0"/></svg><b><span lang="ar">بطاقات الهدايا</span><span lang="en">Gift cards</span></b></button><button data-sec="topup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b><span lang="ar">شحن الألعاب</span><span lang="en">Game top-up</span></b></button><button data-sec="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg><b><span lang="ar">ألعاب PC</span><span lang="en">PC games</span></b></button><button data-sec="apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg><b><span lang="ar">الاشتراكات</span><span lang="en">Subscriptions</span></b></button></div>
-<ul id="trust"><li><span lang="ar">الدفع على كليك</span><span lang="en">Pay with CliQ</span></li><li><span lang="ar">دعم على إنستغرام</span><span lang="en">Instagram support</span></li><li><span lang="ar">بطاقات لعدة دول</span><span lang="en">Cards for many regions</span></li></ul>
+<ul id="trust"><li><span lang="ar">منتجات رقمية</span><span lang="en">Digital products</span></li><li><span lang="ar">طلب سهل</span><span lang="en">Easy ordering</span></li><li><span lang="ar">الدفع على كليك</span><span lang="en">Pay with CliQ</span></li><li><span lang="ar">دعم على إنستغرام</span><span lang="en">Instagram support</span></li><li><span lang="ar">بطاقات لعدة دول</span><span lang="en">Cards for many regions</span></li></ul>
 <section id="settings" hidden><h2><span lang="ar">الإعدادات</span><span lang="en">Settings</span></h2><div><b><span lang="ar">اللغة</span><span lang="en">Language</span></b><button id="lang"></button></div><div><b><span lang="ar">العملة</span><span lang="en">Currency</span></b><select id="cur" aria-label="Currency"><option>JOD</option><option>USD</option><option>SAR</option></select></div></section>
 <div class="bar"><input id="q" type="search"><select id="sort"></select></div>
 <div id="grid"></div>
-<section id="how"><h2><span lang="ar">كيف تطلب</span><span lang="en">How to order</span></h2><ol><li><b><span lang="ar">اختار وأضف للسلة</span><span lang="en">Add to your cart</span></b><p><span lang="ar">اختار اللعبة أو البطاقة اللي بدك ياها.</span><span lang="en">Pick the game or card you want.</span></p></li><li><b><span lang="ar">حوّل على كليك</span><span lang="en">Transfer with CliQ</span></b><p><span lang="ar">حوّل مبلغ الطلب على كليك.</span><span lang="en">Send the order total with CliQ.</span></p></li><li><b><span lang="ar">استلم طلبك</span><span lang="en">Get your order</span></b><p><span lang="ar">راسلنا عشان نتأكد ونسلمك طلبك.</span><span lang="en">Message us so we can confirm and deliver.</span></p></li></ol></section>
+<section id="how"><h2><span lang="ar">كيف تطلب</span><span lang="en">How to order</span></h2><ol><li><b><span lang="ar">اختر منتجك</span><span lang="en">Choose your product</span></b></li><li><b><span lang="ar">أضف المنتج إلى السلة</span><span lang="en">Add it to your cart</span></b></li><li><b><span lang="ar">حوّل المبلغ عبر CliQ</span><span lang="en">Transfer with CliQ</span></b></li><li><b><span lang="ar">أرسل تفاصيل الطلب</span><span lang="en">Send your order details</span></b></li><li><b><span lang="ar">استلم منتجك الرقمي</span><span lang="en">Receive your digital product</span></b></li></ol></section>
 </main>
 <div id="toast" role="status"></div>
-<footer class="foot"><strong dir="ltr" aria-label="BARQ">BA<svg class="lb" viewBox="0 0 24 44" aria-hidden="true"><path d="M17 0 1 27h11l-5 17 16-27H12z"/></svg>RQ</strong><span lang="ar">قبل ما تشتري بطاقة، تأكد إن منطقتها نفس منطقة حسابك.</span><span lang="en">Before buying a card, check that its region matches your account.</span><a href="https://ig.me/m/barq_storejo" target="_blank" rel="noopener"><span lang="ar">تواصل معنا على إنستغرام</span><span lang="en">Message us on Instagram</span></a></footer>
+<footer class="foot"><div class="fl"><button data-sec="ps"><span lang="ar">PlayStation</span><span lang="en">PlayStation</span></button><button data-sec="xbox"><span lang="ar">Xbox</span><span lang="en">Xbox</span></button><button data-sec="pc"><span lang="ar">ألعاب PC</span><span lang="en">PC games</span></button><button data-sec="topup"><span lang="ar">شحن الألعاب</span><span lang="en">Game top-up</span></button><button data-sec="apps"><span lang="ar">الاشتراكات</span><span lang="en">Subscriptions</span></button></div><strong dir="ltr" aria-label="BARQ">BA<svg class="lb" viewBox="0 0 24 44" aria-hidden="true"><path d="M17 0 1 27h11l-5 17 16-27H12z"/></svg>RQ</strong><span lang="ar">قبل ما تشتري بطاقة، تأكد إن منطقتها نفس منطقة حسابك.</span><span lang="en">Before buying a card, check that its region matches your account.</span><a href="https://ig.me/m/barq_storejo" target="_blank" rel="noopener"><span lang="ar">تواصل معنا على إنستغرام</span><span lang="en">Message us on Instagram</span></a><small dir="ltr">© 2026 BARQ STORE. Power your digital world.</small></footer>
 <div id="shade"></div><nav id="secs"></nav>
 <dialog id="d"></dialog>
 <script>
@@ -305,7 +307,7 @@ const price=g=>{const u=up(conv(g.us||0));return `<span dir="ltr" style="justify
 const cover=(g,i)=>`<button class="cover" data-open="${i}"><img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy"></button>`;
 let sec="home";
 function grid(){
- {const n=S.cart.filter(ITEM).length;$("cartB").setAttribute("aria-label",`${t().cart} (${n})`);$("cartB").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 12h11l2.6-9H6M9 20h.01M17 20h.01"/></svg>`+(n?`<em>${n}</em>`:"")}
+ {const n=S.cart.filter(ITEM).reduce((a,i)=>a+(S.qty?.[i]||1),0);$("cartB").setAttribute("aria-label",`${t().cart} (${n})`);$("cartB").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 12h11l2.6-9H6M9 20h.01M17 20h.01"/></svg>`+(n?`<em>${n}</em>`:"")}
  const ar=L=="ar";
  $("secs").innerHTML=`<div class="mh"><span>${ar?"القائمة الرئيسية":"Main menu"}</span><button id="close" aria-label="close">✕</button></div>`+[["home","الرئيسية","Home"],["pc","PC","PC"],["gift","Gift Card","Gift Cards"],["topup","شحن ألعاب","Game top-up"],["apps","اشتراكات","Subscriptions"],["settings","الإعدادات","Settings"]].map(([k,a,e])=>`<button data-sec="${k}" aria-pressed="${sec==k}">${ar?a:e}</button>`).join("");
  document.querySelector(".bar").style.display=sec=="pc"?"":"none";
@@ -368,16 +370,17 @@ function ui(){
  grid();
 }
 function show(h){$("d").innerHTML=h+`<p style="margin-top:10px"><button data-close>${t().close}</button></p>`;if(!$("d").open)$("d").showModal()}
-let nm="",no="";
+let nm="",no="",note="",cn="",ct="";
 const IG="https://ig.me/m/barq_storejo",ALIAS="jamalmoh";
 const w=(ar,en)=>L=="ar"?ar:en;
 const items=()=>S.cart.filter(ITEM);
-const total=()=>Math.round(items().reduce((a,i)=>a+ours(ITEM(i)),0)*100)/100;
-const orderMsg=paid=>[w("طلب جديد من BARQ","New BARQ order")+" "+no,...items().map(i=>"- "+ITEM(i).name+" ("+money(ours(ITEM(i)))+")"),w("المجموع: ","Total: ")+money(total()),...(nm?[w("اسم المحوّل: ","Sender: ")+nm]:[]),w("الدفع: CliQ","Payment: CliQ"),...(paid?[w("حوّلت المبلغ","I have transferred the amount")]:[])].join("\n");
+const qty=i=>S.qty?.[i]||1;
+const total=()=>Math.round(items().reduce((a,i)=>a+ours(ITEM(i))*qty(i),0)*100)/100;
+const orderMsg=paid=>[w("طلب جديد من BARQ","New BARQ order")+" "+no,...items().map(i=>"- "+ITEM(i).name+" × "+qty(i)+" ("+money(Math.round(ours(ITEM(i))*qty(i)*100)/100)+")"),w("المجموع: ","Total: ")+money(total()),...(cn?[w("العميل: ","Customer: ")+cn]:[]),...(ct?[w("التواصل: ","Contact: ")+ct]:[]),...(nm?[w("اسم المحوّل: ","Sender: ")+nm]:[]),...(note?[w("ملاحظات: ","Notes: ")+note]:[]),w("الدفع: CliQ","Payment: CliQ"),...(paid?[w("حوّلت المبلغ","I have transferred the amount")]:[])].join("\n");
 const igLink=(txt,paid)=>`<a class="ig${paid?"":" or"}" data-ig="${paid?1:""}" href="${IG}" target="_blank" rel="noopener">${txt}</a>`;
 function cart(){
  no=no||"BRQ-"+Date.now().toString(36).toUpperCase();
- show(`<h2>${t().cart}</h2>`+(items().length?items().map(i=>`<div class="row"><span dir="auto">${esc(ITEM(i).name)}</span>${price(ITEM(i))}<button data-del="${i}">✕</button></div>`).join("")+`<p>${t().total}: <b>${money(total())}</b></p><button class="go" data-order style="width:100%;margin-top:12px">${w("إتمام الطلب من الموقع","Checkout on site")}</button>${igLink(w("طلب عبر انستقرام","Order on Instagram"))}`:`<p>${t().empty}</p>`));
+ show(`<h2>${t().cart}</h2>`+(items().length?items().map(i=>`<div class="ci">${pic(i)}<div><span dir="auto">${esc(ITEM(i).name)}</span>${price(ITEM(i))}<div class="qt"><button data-q="${i}" data-n="-1" aria-label="-">−</button><b>${qty(i)}</b><button data-q="${i}" data-n="1" aria-label="+">+</button></div></div><button data-del="${i}" aria-label="${w("حذف","Remove")}">✕</button></div>`).join("")+`<p>${t().total}: <b>${money(total())}</b></p><button class="go" data-order style="width:100%;margin-top:12px">${w("إتمام الطلب من الموقع","Checkout on site")}</button>${igLink(w("طلب عبر انستقرام","Order on Instagram"))}`:`<p>${t().empty}</p>`));
 }
 function checkout(){
  const f=(label,val)=>`<div class="f"><small>${label}</small><b dir="auto">${val}</b></div>`;
@@ -386,6 +389,10 @@ function checkout(){
 <h3>${w("طريقة الدفع","Payment method")}</h3><div class="m">◉ CliQ</div><small>${w("رقم الطلب","Order no.")}: <span dir="ltr">${no}</span></small><hr>
 ${f(w("اسم المستفيد","Beneficiary"),"JAMAL MOH'D KHAMIS AL SHARIF")}${f(w("البنك","Bank"),w("ريفلكت","Reflect"))}
 <div class="f al"><div><small>${w("الاسم المستعار للتحويل","CliQ alias")}</small><b>${ALIAS}</b></div><button data-alias>${w("نسخ","Copy")}</button></div>
+<label>${w("اسمك","Your name")}<input id="cn" maxlength="60" value="${esc(cn)}"></label>
+<label>${w("وسيلة التواصل (هاتف أو حساب إنستغرام)","Contact (phone or Instagram)")}<input id="ct" maxlength="60" value="${esc(ct)}"></label>
+${items().map(i=>`<div class="row"><span dir="auto">${esc(ITEM(i).name)} × ${qty(i)}</span><b>${money(Math.round(ours(ITEM(i))*qty(i)*100)/100)}</b></div>`).join("")}
+<label>${w("ملاحظاتك (اختياري)","Notes (optional)")}<input id="note" maxlength="200" value="${esc(note)}"></label>
 <label>${w("اسم المحوّل (اختياري)","Sender name (optional)")}<input id="nm" value="${esc(nm)}"></label>
 <p><small>${w("الضغط على الزر ما بيأكد الدفع. بنتأكد من وصول المبلغ قبل التسليم. ابعت صورة الإيصال بمحادثة انستقرام، ورسالة الطلب بتنتسخ لحالها: الصقها هناك.","The button does not confirm payment. We check the money arrived before delivery. Attach the receipt in the Instagram chat and paste the copied order message.")}</small></p>
 ${igLink(w("حوّلت المبلغ، تواصل للتسليم","I transferred, contact for delivery"),1)}</div>`);
@@ -395,8 +402,8 @@ document.addEventListener("click",e=>{
  if(b.id=="lang"){L=L=="ar"?"en":"ar";ui()}
  else if(b.id=="cartB")cart();
  else if(d.open)show(cover(G[d.open],d.open)+`<h2 dir="auto">${esc(G[d.open].name)}</h2><p dir="auto">${esc((L=="ar"?G[d.open].desc:G[d.open].descEn||G[d.open].desc)||t().nodesc)}</p><p>${price(G[d.open])}</p><p>${t().type}</p><button class="go" data-add="${d.open}">${t().add}</button>`);
- else if(d.add){if(!S.cart.includes(d.add))S.cart.push(d.add);save();grid();b.textContent=t().added;const n=$("toast");n.textContent=L=="ar"?"انضاف للسلة":"Added to cart";n.classList.add("on");clearTimeout(n.t);n.t=setTimeout(()=>n.classList.remove("on"),1800)}
- else if(d.del){S.cart=S.cart.filter(x=>x!=d.del);save();grid();cart()}
+ else if(d.add){S.qty=S.qty||{};if(S.cart.includes(d.add))S.qty[d.add]=Math.min(20,qty(d.add)+1);else{S.cart.push(d.add);S.qty[d.add]=1}save();grid();b.textContent=t().added;const n=$("toast");n.textContent=L=="ar"?"انضاف للسلة":"Added to cart";n.classList.add("on");clearTimeout(n.t);n.t=setTimeout(()=>n.classList.remove("on"),1800)}
+ else if(d.del){S.cart=S.cart.filter(x=>x!=d.del);delete S.qty?.[d.del];save();grid();cart()}
  else if("order"in d)checkout();
  else if(b.id=="menu")document.body.classList.add("nav");
  else if(b.id=="close")document.body.classList.remove("nav");
@@ -405,95 +412,18 @@ document.addEventListener("click",e=>{
  else if("retry"in d){PID=$("pid").value.trim();try{localStorage.lootakPid=PID}catch{}load()}
  else if("close"in d)$("d").close();
 });
-$("d").addEventListener("input",e=>{if(e.target.id=="nm")nm=e.target.value;});
+$("d").addEventListener("input",e=>{if(e.target.id=="nm")nm=e.target.value;if(e.target.id=="note")note=e.target.value;if(e.target.id=="cn")cn=e.target.value;if(e.target.id=="ct")ct=e.target.value;});
 $("d").addEventListener("click",e=>{if(e.target.closest("[data-ig]"))navigator.clipboard?.writeText(orderMsg(e.target.closest("[data-ig]").dataset.ig)).catch(()=>{})});
 $("shade").onclick=()=>document.body.classList.remove("nav");
 $("q").oninput=$("sort").onchange=grid;
 $("cur").onchange=grid;
 ui();load();
 </script>
-<script>
-(()=>{
-const a=document.querySelector('header .brand [aria-label="BARQ"] .lb');
-if(!a||!a.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const el=(t,css)=>{const e=document.createElement(t);e.style.cssText=css;return e};
-const full='position:absolute;inset:0;width:100%;height:100%';
-const o=el('div','position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden');
-o.setAttribute('aria-hidden','true');
-const bg=el('div',full+';background:radial-gradient(120% 70% at 50% 0,#14161f,#050508 70%)'),cv=el('canvas',full);
-const f=a.cloneNode(true);
-f.style.cssText='position:relative;width:44px;height:81px;margin:0;fill:#ffc400;fill-opacity:.82;opacity:0';
-o.append(bg,cv,f);document.body.append(o);a.style.visibility='hidden';
-const W=innerWidth,H=innerHeight,R=Math.min(devicePixelRatio||1,2),x=cv.getContext('2d');
-cv.width=W*R;cv.height=H*R;x.scale(R,R);
-let raf=0;
-const end=()=>{cancelAnimationFrame(raf);o.remove();a.style.visibility=''};
-o.onclick=()=>{
-if(flown)return;
-flown=true;cancelAnimationFrame(raf);x.clearRect(0,0,W,H);f.style.opacity=1;fly();
-};
-const jag=(p,q,d)=>{
-if(d<3)return[p,q];
-const m=[(p[0]+q[0])/2+(Math.random()-.5)*d,(p[1]+q[1])/2+(Math.random()-.5)*d*.35];
-return jag(p,m,d/2).concat(jag(m,q,d/2).slice(1));
-};
-const make=(from,to)=>{
-const main=jag(from,to,W*.32),all=[{p:main,w:1}];
-for(let i=6;i<main.length-6;i+=3)if(Math.random()<.2){
-const s=main[i],q=[s[0]+(Math.random()-.5)*W*.55,s[1]+H*(.05+Math.random()*.14)],b=jag(s,q,W*.12);
-all.push({p:b,w:.45});
-const k=b[b.length>>1];
-if(Math.random()<.6)all.push({p:jag(k,[k[0]+(Math.random()-.5)*W*.25,k[1]+H*.07],W*.06),w:.22});
-}
-return all;
-};
-const draw=(bolt,power,reach)=>{
-x.globalCompositeOperation='lighter';
-for(const[width,color,blur]of[[9,'rgba(255,170,0,.13)',30],[3.4,'rgba(255,205,60,.55)',14],[1.4,'#fffdf0',6]])
-for(const{p,w}of bolt){
-x.beginPath();x.moveTo(...p[0]);
-for(const pt of p){if(pt[1]>reach)break;x.lineTo(...pt)}
-x.globalAlpha=power*(w<1?.75:1);x.lineWidth=width*w;x.strokeStyle=color;x.shadowColor='#ffc400';x.shadowBlur=blur*R;x.lineJoin='round';x.stroke();
-}
-x.globalAlpha=1;x.shadowBlur=0;x.globalCompositeOperation='source-over';
-};
-const cloud=(cx,power)=>{
-const g=x.createRadialGradient(cx,0,0,cx,0,H*.65);
-g.addColorStop(0,`rgba(255,226,150,${.38*power})`);g.addColorStop(1,'rgba(255,200,80,0)');
-x.fillStyle=g;x.fillRect(0,0,W,H);
-};
-const mid=[W/2,H/2-30];
-const hits=[{t:150,x:W*.12,to:[W*.3,H*.62],s:.45},{t:500,x:W*.9,to:[W*.7,H*.75],s:.5},{t:850,x:W*.68,to:mid,s:1},{t:1300,x:W*.2,to:[W*.08,H*.9],s:.75},{t:1750,x:W*.8,to:[W*.92,H*.85],s:.85}].map(h=>({...h,b:make([h.x,-20],h.to)}));
-const fly=()=>{
-const t=a.getBoundingClientRect(),r=f.getBoundingClientRect();
-bg.animate([{opacity:1},{opacity:0}],{duration:1500,delay:250,fill:'forwards'});
-o.style.pointerEvents='none';
-f.animate([{transform:'none',fillOpacity:.82,filter:'drop-shadow(0 0 10px #ffc400)'},{transform:`translate(${t.x+t.width/2-r.x-r.width/2}px,${t.y+t.height/2-r.y-r.height/2}px) scale(${t.height/r.height})`,fillOpacity:1,filter:'drop-shadow(0 0 0 #ffc400)'}],{duration:1900,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'}).onfinish=end;
-};
-let start,shown=false,flown=false;
-const tick=now=>{
-start=start||now;const t=(now-start)/1.4;
-x.clearRect(0,0,W,H);
-for(const h of hits){
-const d=t-h.t;if(d<0||d>750)continue;
-if(d<110){draw(h.b,.35*h.s,h.to[1]*d/110);continue}
-const e=d-110,power=h.s*Math.max(Math.exp(-e/110),e>240?.6*Math.exp(-(e-240)/120):0);
-cloud(h.x,power);draw(h.b,power,H);
-}
-if(!shown&&t>960){shown=true;f.style.opacity=1;
-f.animate([{opacity:0,transform:'scale(1.3)',filter:'brightness(3) drop-shadow(0 0 28px #fff2b0)'},{opacity:1,transform:'scale(1)',filter:'brightness(1) drop-shadow(0 0 10px #ffc400)'}],{duration:700,easing:'ease-out'});
-o.animate([0,-5,4,-3,2,0].map(d=>({transform:`translate(${d}px,0)`})),{duration:320});}
-if(!flown&&t>2850){flown=true;fly()}
-if(t<2850)raf=requestAnimationFrame(tick);else x.clearRect(0,0,W,H);
-};
-raf=requestAnimationFrame(tick);
-setTimeout(end,8000);
-})();
-</script>
+
 <style>
 .zl{display:inline-block;padding:10px 6px;margin:-10px -6px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .zl .lb{pointer-events:none}
-.zl.hit{color:#fff6c2;text-shadow:0 0 8px #ffc400,0 0 22px #ffc400;filter:drop-shadow(0 0 8px #ffc400)}
+.zl.hit{color:#fff3c4;text-shadow:0 0 8px #ffc400,0 0 22px #ffc400;filter:drop-shadow(0 0 8px #ffc400)}
 </style>
 <script>
 (()=>{
@@ -519,9 +449,9 @@ x.clearRect(0,0,innerWidth,innerHeight);
 bolts=bolts.filter(b=>now-b.t<500);
 for(const b of bolts){
 const age=Math.max(0,now-b.t),a=Math.max(Math.exp(-age/110),age>200?.6*Math.exp(-(age-200)/90):0);
-x.globalAlpha=a*.1;x.fillStyle='#ffe296';x.fillRect(0,0,innerWidth,innerHeight);
+x.globalAlpha=a*.1;x.fillStyle='#ffc400';x.fillRect(0,0,innerWidth,innerHeight);
 x.globalAlpha=a;x.shadowColor='#ffc400';x.shadowBlur=18;x.lineJoin='round';
-b.p.forEach(([p,w])=>{line(p,6*w,'rgba(255,190,30,.45)');line(p,1.8*w,'#fffdf0')});
+b.p.forEach(([p,w])=>{line(p,6*w,'rgba(255,196,0,.45)');line(p,1.8*w,'#fffdf0')});
 }
 x.globalAlpha=1;x.shadowBlur=0;
 if(bolts.length)raf=requestAnimationFrame(tick);else{raf=0;cv.remove()}
@@ -549,6 +479,169 @@ s.onclick=()=>strike(s);
 s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();strike(s)}};
 });
 })();
+</script>
+<style>
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#080808f2;padding-block:10px;flex-wrap:nowrap}
+header .brand{margin-inline-end:auto}header .lb{fill:#ffc400}
+button,input,select,.cta a{border-radius:8px!important;min-height:44px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.go,[data-add]{clip-path:none;box-shadow:0 0 18px #ffc40033}.go:hover,[data-add]:hover{background:#ffc400}
+.hero{clip-path:none;border:1px solid #242424;border-radius:18px!important;background:radial-gradient(90% 90% at 85% 0,#ffc40030,transparent 60%),#121212}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.cta .go{flex:0 0 auto;padding-inline:28px}.cta a{border:1px solid #444;color:#fff;text-decoration:none;padding:8px 22px}
+article{clip-path:none;border-radius:14px}article:hover{border-color:#ffc400;transform:translateY(-3px);box-shadow:0 8px 24px #ffc40022}
+#grid article .row{flex-wrap:wrap}[data-info]{flex:1}
+dialog,dialog:has(.pay){background:#121212;color:#fff}
+.pay input,.pay button,dialog:has(.pay) [data-close]{background:#080808;color:#fff;border-color:#242424}
+.pay .f,.pay hr{border-color:#242424}.pay .f b{color:#fff}.pay .amt,.pay .m{color:#ffc400}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #242424}
+.ci img,.ci i{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#242424}.ci>div{display:grid;min-width:0}
+.qt{display:flex;gap:10px;align-items:center}
+.fl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media(max-width:420px){header select{padding-inline:4px}header .brand [aria-label=BARQ]{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+(()=>{
+const pic=i=>{const g=ITEM(i),u=g.image||TUIMG[g.game];return u?`<img src="${esc(u)}" alt="" loading="lazy">`:"<i></i>"};
+window.pic=pic;
+const h=document.querySelector("header"),lg=document.createElement("button"),cu=$("cur").cloneNode(true);
+cu.id="cur2";cu.value=$("cur").value;
+const sync=()=>{lg.textContent=L=="ar"?"EN":"ع";cu.value=$("cur").value};
+lg.onclick=()=>$("lang").click();
+cu.onchange=()=>{$("cur").value=cu.value;grid()};
+document.addEventListener("change",sync);document.addEventListener("click",sync);sync();
+const info=()=>$("grid").querySelectorAll("[data-add]").forEach(a=>{
+ if(a.nextElementSibling?.dataset.info)return;
+ const x=document.createElement("button");x.dataset.info=a.dataset.add;x.textContent=w("التفاصيل","Details");a.after(x)});
+new MutationObserver(info).observe($("grid"),{childList:true,subtree:true});info();
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.q){S.qty=S.qty||{};S.qty[d.q]=Math.max(1,Math.min(20,qty(d.q)+ +d.n));save();grid();cart()}
+ if(d.info){const i=d.info,g=ITEM(i)||TUI[i];if(!g)return;
+  if(G[i]){b.closest("article").querySelector("[data-open]").click();return}
+  const r=g.name.match(/\(([A-Za-z]+)\)$/);const use=`<p>${w("التوفر","Availability")}: ${g.jod?w("متوفر","Available"):w("السعر قريباً","Price coming soon")}</p>`+(r?`<p>${w("تأكد إن منطقة حسابك نفس منطقة البطاقة قبل الشراء.","Check that your account region matches the card.")}</p>`:"");
+  show(use+`<div class="ci">${g.game||g.image?pic(i):"<i></i>"}<div><h3 dir="auto">${esc(g.name)}</h3>${g.jod?price(g):""}</div></div>`+(r&&g.v?`<p>${w("المنطقة","Region")}: <b>${esc(r[1])}</b></p>`:"")+`<p>${w("التسليم: بعد التأكد من وصول تحويلك، عبر محادثة إنستغرام.","Delivery: via Instagram chat, after we confirm your transfer.")}</p>`+(g.jod?`<button class="go" data-add="${i}">${t().add}</button>`:""))}
+});
+})();
+</script>
+<style>
+dialog:has([data-order]),dialog:has(.cart-empty){margin:0;margin-inline-start:auto;height:100dvh;max-height:100dvh;width:min(400px,92vw);border-radius:0}
+#flt[hidden]{display:none!important}#flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}#flt input,#flt select{width:100%;min-width:0}
+.ph{aspect-ratio:460/215;display:grid;place-items:center;background:linear-gradient(135deg,#2a2208,#121212);font-weight:800;border:0;width:100%}
+.sh{grid-column:1/-1}#faq{margin:24px 0}#faq details{border-bottom:1px solid #242424;padding:10px 0}#faq summary{cursor:pointer}
+</style>
+<script>
+(()=>{
+const F={q:"",c:"",r:"",a:"",m:"",s:""};
+const CATS={ps:"PlayStation",xbox:"Xbox",pc:"Steam / PC",topup:["شحن الألعاب","Game top-up"],apps:["الاشتراكات","Subscriptions"]};
+const cn_=k=>Array.isArray(CATS[k])?w(...CATS[k]):CATS[k];
+const list=()=>[
+ ...[[P,"ps"],[UK,"ps"],[AE,"ps"],[SA,"ps"],[TR,"ps"],[KW,"ps"],[QA,"ps"],[OM,"ps"],[BH,"ps"],[X,"xbox"],[XA,"xbox"],[XK,"xbox"],[XS,"xbox"],[SC,"apps"],[TUI,"topup"]].flatMap(([o,c])=>Object.entries(o).map(([i,g])=>({i,g,c,r:(g.name.match(/\((US|UK|UAE|KSA|Turkey|Kuwait|Qatar|Oman|Bahrain)\)/)||[])[1]||"",ok:g.jod>0}))),
+ ...Object.entries(G).map(([i,g])=>({i,g,c:"pc",r:"",ok:true}))];
+const card=x=>{const g=x.g,im=g.image||(g.game&&TUIMG[g.game]);
+ return `<article>${im?`<button class="cover" data-info="${x.i}"><img src="${esc(im)}" alt="${esc(g.name)}" loading="lazy"></button>`:`<button class="psc${x.c=="xbox"?" xbox":x.c=="apps"?" snap":""}" data-info="${x.i}">${x.c=="apps"?`<b>Snapchat+</b><span>${w(g.ar,g.en)}</span>`:`<span>${x.c=="ps"?"PlayStation":"Xbox"}</span><b>${(g.name.match(/Gift Card (.+) \(/)||[])[1]||""}</b><small>${x.r}</small>`}</button>`}<div class="body"><span class="name" dir="auto">${esc(g.name)}</span><small>${cn_(x.c)}${x.r?" | "+x.r:""}</small>${x.ok?price(g):""}<small>${x.ok?w("متوفر","Available"):w("السعر قريباً","Price coming soon")}</small><div class="row">${x.ok?`<button data-add="${x.i}">${t().add}</button>`:""}<button data-info="${x.i}">${w("التفاصيل","Details")}</button></div></div></article>`};
+const results=()=>{let l=list().filter(x=>x.g.name.toLowerCase().includes(F.q.toLowerCase())&&(!F.c||x.c==F.c)&&(!F.r||x.r==F.r)&&(!F.a||String(+x.ok)==F.a)&&(!F.m||x.ok&&ours(x.g)<=+F.m));
+ const v=x=>x.ok?ours(x.g):1e9;
+ if(F.s=="lo")l.sort((a,b)=>v(a)-v(b));if(F.s=="hi")l.sort((a,b)=>(b.ok?v(b):-1)-(a.ok?v(a):-1));if(F.s=="ft")l.sort((a,b)=>(a.g.rank??1e9)-(b.g.rank??1e9));
+ $("grid").innerHTML=l.map(card).join("")||`<p>${w("ما في نتائج. غيّر البحث أو الفلاتر.","No results. Change the search or filters.")}</p>`};
+const flt=document.createElement("div");flt.id="flt";$("grid").before(flt);
+const sel=(k,o)=>`<select data-f="${k}" aria-label="${k}">${o.map(([v,n])=>`<option value="${v}"${F[k]==v?" selected":""}>${n}</option>`).join("")}</select>`;
+const bar=()=>{flt.innerHTML=`<input data-f="q" type="search" placeholder="${w("ابحث عن أي منتج","Search all products")}" value="${esc(F.q)}">`
+ +sel("s",[["",w("الافتراضي","Default")],["ft",w("المميزة","Featured")],["lo",w("السعر: الأقل","Price: low")],["hi",w("السعر: الأعلى","Price: high")]])};
+flt.addEventListener("input",e=>{F[e.target.dataset.f]=e.target.value;results()});
+const old=grid;
+grid=function(){old();flt.hidden=sec!="all";
+ if(sec=="all"){bar();results()}
+ if(sec=="home"){const o=Object.entries(G).filter(([,g])=>up(conv(g.us||0))>ours(g)).slice(0,6);
+  const h=$("grid").querySelector(".sh h2");if(h)h.textContent=w("منتجات مميزة","FEATURED PRODUCTS");
+  if(o.length)$("grid").insertAdjacentHTML("beforeend",`<div class="sh"><h2>${w("عروض خاصة","SPECIAL OFFERS")}</h2></div>`+o.map(([i,g])=>card({i,g,c:"pc",r:"",ok:true})).join(""))}
+ const d=$("d");if(d.open&&d.querySelector(".cart-empty"))return;
+ faq()};
+const faq=()=>{const q=[[["كيف أدفع؟","How do I pay?"],["بتحويل CliQ، وبعدها ترسل الطلب على إنستغرام.","By CliQ transfer, then send the order on Instagram."]],[["متى أستلم طلبي؟","When do I get my order?"],["بعد التأكد من وصول التحويل. اسألنا على إنستغرام عن مدة منتجك.","After we confirm the transfer. Ask on Instagram how long your item takes."]],[["شو يعني منطقة البطاقة؟","What is a card region?"],["البطاقة بتشتغل على حساب من نفس منطقتها، فتأكد قبل الشراء.","A card works on an account from the same region, so check before buying."]]];
+ f.hidden=sec!="home";f.innerHTML=`<h2>${w("الأسئلة الشائعة","FAQ")}</h2>`+q.map(([a,b])=>`<details><summary>${w(...a)}</summary><p>${w(...b)}</p></details>`).join("")};
+const f=document.createElement("section");f.id="faq";$("how").after(f);
+const oc=cart;cart=function(){oc();if(!items().length)$("d").querySelector("h2").classList.add("cart-empty")};
+const sb=document.createElement("button");sb.dataset.sec="all";sb.textContent="⌕";sb.setAttribute("aria-label","Search");
+document.querySelector(".hero .cta .go").dataset.sec="all";
+$("d").addEventListener("click",e=>{if(e.target.closest("[data-ig]")&&$("cn")&&(!$("cn").value.trim()||!$("ct").value.trim())){e.preventDefault();e.stopImmediatePropagation();const n=$("toast");n.textContent=w("اكتب اسمك ووسيلة التواصل أولاً","Enter your name and contact first");n.classList.add("on");setTimeout(()=>n.classList.remove("on"),2000)}},true);
+grid();
+})();
+</script>
+<style>#cats{display:none!important}</style>
+<style>
+header .zl:has(.lb){position:relative;margin-inline:0}
+header .lb{filter:drop-shadow(0 0 3px #ffc400) drop-shadow(0 0 8px #ffc40088)}
+.arcs{position:absolute;left:50%;top:50%;width:44px;height:56px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;fill:none;stroke:#ffc400;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffc400);opacity:1}
+</style>
+<script>
+(()=>{
+const z=document.querySelector("header .zl:has(.lb)");
+if(!z||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 44 56");v.setAttribute("class","arcs");v.setAttribute("aria-hidden","true");z.append(v);
+const r=n=>(Math.random()-.5)*n;
+const arc=side=>{let d=`M${22+side*5} ${18+Math.random()*20}`,x=22+side*5,y=+d.split(" ")[1];
+ for(let i=0;i<4;i++){x+=side*(3+Math.random()*2);y+=r(12);d+=`L${x.toFixed(1)} ${y.toFixed(1)}`}return `<path d="${d}"/>`};
+const zap=()=>{v.innerHTML=arc(-1)+arc(1);};zap();
+setInterval(()=>{if(!document.hidden)zap()},220);
+})();
+</script>
+<style>
+.psc:not(.tile):not(.snap){background:radial-gradient(90% 90% at 85% 0,#4aa3ff66,transparent 65%),linear-gradient(140deg,#1f5fbf,#0a1650);border:1px solid #ffffff2e;box-shadow:inset 0 1px #ffffff33,0 8px 18px #0008}
+.psc.xbox:not(.tile){background:radial-gradient(90% 90% at 85% 0,#7dff5a55,transparent 65%),linear-gradient(140deg,#178a17,#05300a)}
+.psc:not(.tile):not(.snap) b{font-size:clamp(34px,10vw,44px)!important;font-weight:800;letter-spacing:.5px;text-shadow:0 3px 12px #0009}
+.psc:not(.tile):not(.snap) span{font-weight:800;letter-spacing:1px}
+.psc:not(.tile):not(.snap) small{background:#0006;border-radius:20px;padding:1px 10px}
+button.psc{width:auto;padding:0}
+</style>
+<style>.go,[data-add],#cartB,[aria-pressed="true"],#grid [data-add]{color:#111!important}#cartB svg{stroke:#111}</style>
+<style>.ig.or{color:#111!important}</style>
+<style>
+#acc{margin-inline-start:auto;margin-inline-end:8px;width:42px;padding:0;font-size:18px}
+#lg{width:min(92vw,400px);background:#0d0e12;color:#fff;border:1px solid #242424;border-radius:14px;padding:22px}
+#lg::backdrop{background:#000a;backdrop-filter:blur(8px)}
+#lg .t{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700}
+#lg input,#lg .m{width:100%;margin-top:10px;box-sizing:border-box;padding:0 14px}
+#lg .m{background:#ffc400;color:#111;font-weight:700;border:0}
+#lg .or{text-align:center;color:#9a9eab;margin:18px 0 12px}
+#lg .s{display:flex;justify-content:center;gap:14px}
+#lg .s button{width:56px;height:56px;border-radius:50%;background:#374151;border:0;color:#fff;font:800 22px sans-serif}
+#lg [hidden]{display:none}
+</style>
+<dialog id="lg" dir="rtl">
+<div class="t"><span>تسجيل الدخول</span><button id="lgx" aria-label="إغلاق">✕</button></div>
+<form id="lgf"><label for="lge">البريد الإلكتروني</label><input id="lge" type="email" dir="ltr" placeholder="your@email.com" required><button class="m">دخول</button></form>
+<div id="lgs"><div class="or">أو تابع باستخدام</div><div class="s" dir="ltr">
+<button data-p="google" aria-label="Google" style="color:#4285f4">G</button>
+<button data-p="facebook" aria-label="Facebook" style="background:#1877f2">f</button>
+<button data-p="apple" aria-label="Apple"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.500-2.600-1.700-3.200-1.700-1.400-.1-2.600.8-3.300.8s-1.700-.8-2.900-.8c-1.500 0-2.800.9-3.600 2.200-1.500 2.600-.4 6.600 1.1 8.700.7 1.100 1.600 2.300 2.700 2.200 1.100 0 1.500-.7 2.800-.7s1.700.7 2.900.7 1.900-1.100 2.600-2.100c.8-1.200 1.200-2.400 1.200-2.400s-2.200-.9-2.200-3.500zM14.3 6c.6-.7 1-1.700.9-2.700-.9 0-1.900.6-2.500 1.300-.6.6-1.100 1.600-.9 2.600 1 .1 1.900-.5 2.500-1.200z"/></svg></button></div></div>
+<button id="lgo" class="m" hidden>تسجيل الخروج</button>
+<p id="lgm" role="status"></p>
+</dialog>
+<script type="module">
+// الصق هنا الـ Web API Key من إعدادات مشروع فايربيس
+const KEY="AIzaSyDJMpffjzNDiwvdrZ6XZfrSrjqXCUQmI8Y";
+const $=i=>document.getElementById(i),msg=t=>$("lgm").textContent=t;
+let A,auth;
+const ready=(async()=>{
+ if(KEY.startsWith("PASTE"))return;
+ const V="https://www.gstatic.com/firebasejs/10.12.2/";
+ const {initializeApp}=await import(V+"firebase-app.js");
+ A=await import(V+"firebase-auth.js");
+ auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
+ A.onAuthStateChanged(auth,u=>{$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
+ if(A.isSignInWithEmailLink(auth,location.href)){
+  let e;try{e=localStorage.barqEmail}catch{}
+  e=e||prompt("أكد بريدك الإلكتروني");
+  if(e){await A.signInWithEmailLink(auth,e,location.href);history.replaceState(null,"",location.pathname)}
+ }
+})().catch(e=>msg("صار خطأ: "+(e.code||e.message)));
+const need=()=>auth?true:(msg("تسجيل الدخول لسا مش مفعّل"),false);
+$("acc").onclick=()=>$("lg").showModal();
+$("lgx").onclick=()=>$("lg").close();
+$("lgf").onsubmit=async ev=>{ev.preventDefault();if(!need())return;const e=$("lge").value.trim();
+ try{await A.sendSignInLinkToEmail(auth,e,{url:location.origin+location.pathname,handleCodeInApp:true});try{localStorage.barqEmail=e}catch{}msg("بعتنالك رابط الدخول على إيميلك")}catch(x){msg("صار خطأ: "+x.code)}};
+$("lg").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(!need())return;const p=b.dataset.p;
+ A.signInWithPopup(auth,p=="google"?new A.GoogleAuthProvider():p=="facebook"?new A.FacebookAuthProvider():new A.OAuthProvider("apple.com")).catch(x=>msg("صار خطأ: "+x.code))});
+$("lgo").onclick=()=>A.signOut(auth);
 </script>
 </body>
 </html>
