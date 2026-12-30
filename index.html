@@ -633,6 +633,11 @@ let ready;const init=()=>ready||=(async()=>{
  A=await import(V+"firebase-auth.js");
  auth=A.getAuth(initializeApp({apiKey:KEY,authDomain:PID+".firebaseapp.com",projectId:PID},"login"));
  auth.languageCode="ar";
+ const F=await import(V+"firebase-firestore.js"),orders=F.collection(F.getFirestore(auth.app),"orders");
+ let stop;
+ A.onAuthStateChanged(auth,u=>{stop?.();stop=null;window.setOrders([]);window.addOrder=null;if(!u)return;
+  window.addOrder=x=>F.addDoc(orders,{...x,uid:u.uid,status:"new",createdAt:F.serverTimestamp()}).catch(e=>msg("ما انحفظ الطلب: "+e.code));
+  stop=F.onSnapshot(F.query(orders,F.where("uid","==",u.uid)),q=>window.setOrders(q.docs.map(d=>d.data()).filter(o=>o.status==="paid").sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))),e=>msg("تعذر تحميل الطلبات: "+e.code))});
  A.onAuthStateChanged(auth,u=>{window.USER=u?(u.displayName||u.email.split("@")[0]):"";try{u?localStorage.barqAuth=window.USER:delete localStorage.barqAuth}catch{}window.grid();if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("lgh").textContent=u?"حسابي":"تسجيل الدخول";window.setMe(u?u.uid:"");$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
 
  // روابط الإيميل (استرجاع كلمة السر وتأكيد الإيميل)
@@ -698,14 +703,15 @@ grid();
 (()=>{
 let uid="";
 const read=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch{return d}},write=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
-const draw=()=>{const me=$("me");me.hidden=!uid;if(!uid)return;const i=read("barqMe_"+uid,{}),o=read("barqOrders_"+uid,[]);
- me.innerHTML=`<h3>معلوماتي</h3><input id="mn" placeholder="الاسم" value="${esc(i.cn||"")}"><input id="mc" placeholder="رقم التواصل أو حساب إنستغرام" value="${esc(i.ct||"")}"><h3>طلباتي</h3><div class="l">`+(o.length?o.map(x=>`<div class="o"><b dir="ltr">${esc(x.no)}</b><small>${esc(x.date)}</small>${x.items.map(n=>`<div dir="auto">${esc(n)}</div>`).join("")}<b>${esc(x.total)}</b></div>`).join(""):"<p>لسا ما في طلبات</p>")+`</div>`};
+const draw=()=>{const me=$("me");me.hidden=!uid;if(!uid)return;const i=read("barqMe_"+uid,{}),o=window.ORDERS||[];
+ me.innerHTML=`<h3>معلوماتي</h3><input id="mn" placeholder="الاسم" value="${esc(i.cn||"")}"><input id="mc" placeholder="رقم التواصل أو حساب إنستغرام" value="${esc(i.ct||"")}"><h3>طلباتي</h3><div class="l">`+(o.length?o.map(x=>`<div class="o"><b dir="ltr">${esc(x.no)}</b><small>${esc(x.date)}</small>${x.items.map(n=>`<div dir="auto">${esc(n)}</div>`).join("")}<b>${esc(x.total)}</b></div>`).join(""):"<p>لسا ما في طلبات مؤكدة</p>")+`</div>`};
+window.setOrders=o=>{window.ORDERS=o;if(!$("mn")||document.activeElement?.closest?.("#me")==null)draw()};
 window.setMe=id=>{if(uid&&!id){cn="";ct=""}uid=id;if(uid){const i=read("barqMe_"+uid,{});cn=i.cn||cn;ct=i.ct||ct}draw()};
 $("lg").addEventListener("input",e=>{if(uid&&(e.target.id=="mn"||e.target.id=="mc")){cn=$("mn").value;ct=$("mc").value;write("barqMe_"+uid,{cn,ct})}});
 $("acc").addEventListener("click",draw);
 document.addEventListener("click",e=>{if(!uid||!e.target.closest("[data-ig]")||!items().length)return;
- const x={no,date:new Date().toLocaleDateString("en-GB"),items:items().map(i=>ITEM(i).name+" × "+qty(i)),total:money(total())};
- write("barqOrders_"+uid,[x,...read("barqOrders_"+uid,[]).filter(y=>y.no!=x.no)].slice(0,30))},true);
+ const x={no,date:new Date().toLocaleDateString("en-GB"),items:items().map(i=>ITEM(i).name+" × "+qty(i)),total:money(total()),lines:items().map(i=>{const g=ITEM(i);return{name:g.name,qty:qty(i),jod:g.jod||up(g.usd*.709)}})};
+ window.addOrder?.({...x,name:cn||"",contact:ct||""})},true);
 })();
 </script>
 <style>#stm{padding:0 16px 24px}#stm[hidden]{display:none}#stm input{width:100%;box-sizing:border-box;margin-bottom:8px}#stm h3{margin:18px 0 10px}#stm .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#stm .c{background:#121212;border:1px solid #242424;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}#stm img{width:100%;aspect-ratio:460/215;object-fit:cover}#stm b{padding:8px;font-size:14px;flex:1}#stm small{padding:0 8px 8px;color:#ffc400;font-weight:700;font-size:15px}#stm button{margin:0 8px 8px;padding:10px;border:0;border-radius:8px;background:#ffc400;color:#111;font-weight:700}#stm [hidden]{display:none}body.stm .bar,body.stm #grid{display:none!important}</style>
