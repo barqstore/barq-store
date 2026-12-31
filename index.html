@@ -241,7 +241,7 @@ header .brand [aria-label="BARQ"]::before{content:none}
 .pay .amt,.pay .m{}
 
 </style>
-</head>
+<style>[data-track],#um [data-v="o"],#um [data-v="p"]{display:none!important}</style></head>
 <body>
 <script>
 try{if(localStorage.barqTheme=="light")document.documentElement.classList.add("lt")}catch{}
@@ -1544,11 +1544,10 @@ d.addEventListener("change",async e=>{const t=e.target;if(!t.matches("[data-file
  const err=q_(".err"),btn=q_('[data-x="upload"]');file=null;btn.disabled=true;err.textContent="";q_("#prev").innerHTML="";
  try{file=await toJpeg(t.files[0]);q_("#prev").innerHTML=`<img class="pf" style="max-height:220px" alt="" src="${file}">`;btn.disabled=false}catch(x){err.textContent=typeof x=="string"?x:errText(x)}});
 d.addEventListener("close",()=>{closeAdmin();view="";sel="";if(location.hash=="#admin"||location.hash=="#track")history.replaceState(null,"",location.pathname+location.search)});
-checkout=()=>openCheckout();
 
 /* مداخل: القائمة الجانبية، الفوتر، قائمة الحساب، والرابط */
 document.addEventListener("click",e=>{if(e.target.closest("[data-track]"))openTrack()});
-const ft=document.createElement("button");ft.type="button";ft.className="ftk";ft.dataset.track="1";ft.innerHTML=`<span lang="ar">تتبع طلبك</span><span lang="en">Track your order</span>`;document.querySelector(".foot").prepend(ft);
+const ft=document.createElement("button");ft.type="button";ft.className="ftk";ft.dataset.track="1";ft.innerHTML=`<span lang="ar">تتبع طلبك</span><span lang="en">Track your order</span>`;document.querySelector(".foot").insertAdjacentHTML("beforeend",`<p><a href="privacy.html">الخصوصية</a> · <a href="refund.html">الاسترجاع</a> · <a href="terms.html">الشروط</a></p>`);
 window.addEventListener("click",e=>{if(e.target.closest('#um [data-v="o"],#um [data-v="p"]')){e.stopPropagation();openTrack()}},true);
 const um=$("um");
 um.addEventListener("click",e=>{if(e.target.closest("[data-adm]")){um.close();boot().then(()=>{d.showModal();openAdmin()})}});
