@@ -635,10 +635,10 @@ let ready;const init=()=>ready||=(async()=>{
  auth.languageCode="ar";
  const F=await import(V+"firebase-firestore.js"),orders=F.collection(F.getFirestore(auth.app),"orders");
  let stop;
- A.onAuthStateChanged(auth,u=>{stop?.();stop=null;window.setOrders([]);window.addOrder=null;if(!u)return;
+ A.onAuthStateChanged(auth,u=>{stop?.();stop=null;window.setOrders([]);window.PENDING=[];window.addOrder=null;if(!u)return;
   window.addOrder=x=>F.addDoc(orders,{...x,uid:u.uid,status:"new",createdAt:F.serverTimestamp()}).catch(e=>msg("ما انحفظ الطلب: "+e.code));
-  stop=F.onSnapshot(F.query(orders,F.where("uid","==",u.uid)),q=>window.setOrders(q.docs.map(d=>d.data()).filter(o=>o.status==="paid").sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))),e=>msg("تعذر تحميل الطلبات: "+e.code))});
- A.onAuthStateChanged(auth,u=>{window.USER=u?(u.displayName||u.email.split("@")[0]):"";try{u?localStorage.barqAuth=window.USER:delete localStorage.barqAuth}catch{}window.grid();if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("lgh").textContent=u?"حسابي":"تسجيل الدخول";window.ACC=u?{email:u.email,pass:u.providerData.some(p=>p.providerId==="password"),reset:()=>A.sendPasswordResetEmail(auth,u.email,{url:location.origin+location.pathname}).then(()=>msg("بعتنالك رابط تغيير كلمة السر على إيميلك (افحص الـ Spam)"),x=>msg("صار خطأ: "+x.code))}:null;window.setMe(u?u.uid:"");$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
+  stop=F.onSnapshot(F.query(orders,F.where("uid","==",u.uid)),q=>(window.PENDING=q.docs.map(d=>d.data()).filter(o=>o.status==="new"),window.setOrders(q.docs.map(d=>d.data()).filter(o=>o.status==="paid").sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)))),e=>msg("تعذر تحميل الطلبات: "+e.code))});
+ A.onAuthStateChanged(auth,u=>{window.USER=u?(u.displayName||u.email.split("@")[0]):"";try{u?localStorage.barqAuth=window.USER:delete localStorage.barqAuth}catch{}window.grid();if(u&&!u.emailVerified&&u.providerData[0]?.providerId==="password")return;$("lgf").hidden=$("lgs").hidden=!!u;$("lgo").hidden=!u;$("lgh").textContent=u?"حسابي":"تسجيل الدخول";window.ACC=u?{uid:u.uid,del:()=>A.deleteUser(u),out:()=>A.signOut(auth),email:u.email,pass:u.providerData.some(p=>p.providerId==="password"),reset:()=>A.sendPasswordResetEmail(auth,u.email,{url:location.origin+location.pathname}).then(()=>msg("بعتنالك رابط تغيير كلمة السر على إيميلك (افحص الـ Spam)"),x=>msg("صار خطأ: "+x.code))}:null;window.setMe(u?u.uid:"");$("acc").textContent=u?"✅":"👤";msg(u?"أهلاً "+(u.displayName||u.email||""):"")});
 
  // روابط الإيميل (استرجاع كلمة السر وتأكيد الإيميل)
  const q=new URLSearchParams(location.search),m=q.get("mode"),c=q.get("oobCode");
@@ -1032,5 +1032,54 @@ header .brand [aria-label=BARQ]{position:absolute!important;left:50%!important;t
 header #cartB::before{content:"";width:34px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h3l1 3h15l-2 8.500a2 2 0 0 1-2 1.500H10a2 2 0 0 1-2-1.500L6 6'/%3E%3Ccircle cx='10' cy='20' r='1.600'/%3E%3Ccircle cx='17' cy='20' r='1.600'/%3E%3C/svg%3E") center/contain no-repeat}
 header #cartB em{top:0!important;left:-2px!important;min-width:20px!important;height:20px!important;line-height:20px!important;border:2px solid #080808;border-radius:99px!important;box-sizing:content-box;text-align:center}}</style>
 <style>#secs [data-sec="settings"]{display:none!important}</style>
+<style>
+#um{margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;border:0;border-radius:22px 22px 0 0;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));background:#0d0e12!important;color:#fff;overflow-y:auto;animation:none!important;opacity:1!important}
+#um .h{display:flex;align-items:center;gap:14px;margin-bottom:18px}#um .h div{flex:1;min-width:0;overflow-wrap:anywhere}#um .h b{display:block;font-size:24px;color:#ffc400}
+#um .av{width:64px;height:64px;flex:none;border-radius:50%;background:#ffc400;color:#111;display:grid;place-items:center;font-size:26px;font-weight:800}
+#um button.ic{background:none;border:0;font-size:24px;width:44px;padding:0}#um .x{color:#ef4444}
+#um button.r{display:flex;align-items:center;gap:16px;width:100%;min-height:58px;background:none;border:0;padding:0 8px;font-size:17px;text-align:start}
+#um svg{width:24px;height:24px;flex:none;fill:none;stroke:#9a9eab;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#um .c{background:#161618;border:1px solid #242424;border-radius:16px;margin-bottom:10px;padding:16px;overflow-wrap:anywhere}
+#um h3{color:#ffc400;font-size:18px}#um small{display:block;color:#A1A1AA}
+#um .l{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#um input:not([type=checkbox]),#um select{width:100%;margin-top:8px;font-size:16px}
+#um .sw{appearance:none;width:56px;height:32px;min-height:32px;flex:none;border:0;border-radius:99px;padding:0;background:radial-gradient(circle 13px at 16px,#fff 98%,#0000) #3f3f46;direction:ltr;cursor:pointer}
+#um .sw:checked{background:radial-gradient(circle 13px at 40px,#fff 98%,#0000) #30d158}
+#um .dl{width:100%;margin-top:14px;background:none;border:1px solid #f87171;color:#f87171}
+</style>
+<dialog id="um" aria-label="Account"></dialog>
+<script>
+(()=>{
+const d=document.getElementById("um"),w=(a,e)=>L=="ar"?a:e;
+const read=k=>{try{return JSON.parse(localStorage[k])||{}}catch{return{}}},write=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
+const V={n:["الإشعارات","Notifications","M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"],o:["الطلبات","Orders","M4 4h16v5H4zM5 9v11h14V9M10 13h4"],p:["بانتظار الدفع","Pending payment","M3 4h2l3 11h10l3-8H7M9 20h.01M17 20h.01"],f:["المفضلة","Wishlist","M12 20C-3 11 6-1 12 7c6-8 15 4 0 13z"],a:["حسابي","My account","M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-6 15-6 16 0"],s:["الإعدادات","Settings","M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"],x:["تسجيل الخروج","Log out","M10 4H4v16h6M9 12h11M16 8l4 4-4 4"]};
+let view="";
+const card=h=>`<div class="c">${h}</div>`,none=(a,e)=>card(`<small>${w(a,e)}</small>`);
+const orders=l=>l.map(o=>card(`<h3 dir="ltr">${esc(o.no)}</h3><small>${esc(o.date)}</small>${(o.items||[]).map(i=>`<div dir="auto">${esc(i)}</div>`).join("")}<b>${esc(o.total)}</b>`)).join("");
+const page={
+n:()=>(window.ORDERS||[]).map(o=>card(`${w("تأكد طلبك","Your order is confirmed")} <b dir="ltr">${esc(o.no)}</b><small>${esc(o.date)}</small>`)).join("")||none("ما في إشعارات","No notifications"),
+o:()=>orders(window.ORDERS||[])||none("لسا ما في طلبات مؤكدة","No confirmed orders yet"),
+p:()=>orders(window.PENDING||[])||none("ما في طلبات بانتظار الدفع","Nothing pending"),
+f:()=>S.fav.map(i=>{const g=ITEM(i);return g?card(`<div class="l"><span dir="auto">${esc(g.name)}</span><button class="ic x" data-rm="${esc(i)}" aria-label="${w("حذف","Remove")}">✕</button></div>`):""}).join("")||none("المفضلة فاضية","Your wishlist is empty"),
+a:()=>{const i=read("barqMe_"+ACC.uid);return card(`<h3>${w("معلوماتي","My details")}</h3><small dir="ltr">${esc(ACC.email||"")}</small><input data-k="cn" placeholder="${w("الاسم","Name")}" value="${esc(i.cn||"")}"><input data-k="ct" placeholder="${w("رقم التواصل أو إنستغرام","Phone or Instagram")}" value="${esc(i.ct||"")}">`)+(ACC.pass?card(`<button class="r" data-pw>${w("تغيير كلمة السر","Change password")}</button><small id="um-m"></small>`):"")},
+s:()=>{const c=document.getElementById("cur");return card(`<div class="l"><div><h3>${w("الرسائل الترويجية","Promotional messages")}</h3><small>${w("اختار إذا بدك توصلك عروض من المتجر.","Choose whether to receive offers from the store.")}</small></div><input type="checkbox" class="sw" role="switch" aria-label="${w("الرسائل الترويجية","Promotional messages")}" ${read("barqPromo_"+ACC.uid).on?"checked":""}></div>`)+card(`<button class="r" data-lang>${w("اللغة: العربية","Language: English")}</button><select aria-label="${w("العملة","Currency")}">${[...c.options].map(o=>`<option ${o.value==c.value?"selected":""}>${o.value}</option>`).join("")}</select>`)+card(`<h3>${w("حذف الحساب","Delete account")}</h3><small>${w("رح ينحذف حساب الدخول نهائياً. سجل الطلبات بضل محفوظ عند المتجر.","Your sign-in account is permanently deleted. The store keeps order records.")}</small><button class="dl" data-del-acc>${w("حذف الحساب","Delete account")}</button><small id="um-m"></small>`)}};
+const draw=()=>{d.dir=L=="ar"?"rtl":"ltr";const name=window.USER||"",av=`<span class="av">${esc([...name][0]||"B")}</span>`,x=`<button class="ic x" data-close-um aria-label="${w("إغلاق","Close")}">✕</button>`;
+d.innerHTML=view?`<div class="h"><button class="ic" data-v="" aria-label="${w("رجوع","Back")}">${w("→","←")}</button><div><b>${w(V[view][0],V[view][1])}</b></div>${x}</div>${page[view]()}`
+:`<div class="h">${av}<div>${w("أهلاً","Hello")}<b><bdi>${esc(name)}</bdi></b></div>${x}</div>`+Object.entries(V).map(([k,[a,e,p]])=>`<button class="r" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${w(a,e)}</button>`).join("")};
+window.addEventListener("click",e=>{if(!window.ACC||!e.target.closest("#acc"))return;e.stopPropagation();view="";draw();d.showModal()},true);
+const msg=t=>{const m=d.querySelector("#um-m");if(m)m.textContent=t};
+let armed=false;
+d.onclick=async e=>{if(e.target==d)return d.close();const b=e.target.closest("button");if(!b)return;const q=b.dataset;
+if("closeUm"in q)d.close();
+else if("v"in q){if(q.v=="x"){await ACC.out();d.close()}else{view=q.v;armed=false;draw();d.scrollTop=0}}
+else if("rm"in q){S.fav=S.fav.filter(i=>String(i)!=q.rm);save();window.grid();draw()}
+else if("lang"in q){document.getElementById("lang").click();draw()}
+else if("pw"in q){await ACC.reset();msg(w("بعتنالك رابط التغيير على إيميلك","We emailed you a reset link"))}
+else if("delAcc"in q){if(!armed){armed=true;b.textContent=w("اكبس كمان مرة للتأكيد","Tap again to confirm");return}
+const id=ACC.uid;try{await ACC.del();try{delete localStorage["barqMe_"+id];delete localStorage["barqPromo_"+id]}catch{}d.close()}catch(x){armed=false;msg(x.code=="auth/requires-recent-login"?w("سجّل خروج وادخل من جديد، وبعدين احذف الحساب","Log out, sign in again, then delete"):w("صار خطأ: ","Error: ")+x.code)}}};
+d.onchange=e=>{const t=e.target;if(t.type=="checkbox")write("barqPromo_"+ACC.uid,{on:t.checked});else if(t.tagName=="SELECT"){const c=document.getElementById("cur");c.value=t.value;c.dispatchEvent(new Event("change"))}};
+d.oninput=e=>{const k=e.target.dataset.k;if(!k)return;const i=read("barqMe_"+ACC.uid);i[k]=e.target.value;write("barqMe_"+ACC.uid,i);window.setMe(ACC.uid)};
+})();
+</script>
 </body>
 </html>
