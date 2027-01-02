@@ -694,7 +694,7 @@ async function showProof(btn){
  catch(e){btn.disabled=false;box.textContent=errText(e)}
 }
 const SECS={games:["الألعاب","Games"],ps:["بطاقات PlayStation","PlayStation cards"],xbox:["بطاقات Xbox","Xbox cards"],subs:["الاشتراكات","Subscriptions"],topup:["شحن الألعاب","Top-up"],soft:["البرامج","Software"]};
-let psec="games",open_="";
+let psec="games",open_="",shown=80;
 const secOf=(i,o)=>o.set===G?"games":o.set===PSP||o.set===SC?"subs":o.set===TUI?"topup":[X,XA,XK,XS].includes(o.set)?"xbox":"ps";
 function rows(){
  snap();
@@ -705,11 +705,11 @@ function rows(){
 function plist(){
  const box=q_("#plist");if(!box)return;const k=pq.trim().toLowerCase(),l=rows().filter(p=>!k||(p.name+" "+p.i).toLowerCase().includes(k));
  const f=(k_,lab,val,extra="")=>`<label>${lab}<input data-e="${k_}" value="${esc(val)}" ${extra}></label>`;
- box.innerHTML=l.slice(0,80).map(p=>`<details class="c" data-p="${esc(p.i)}"${p.i==open_?" open":""}><summary><span dir="auto">${esc(p.name||w("منتج جديد","New product"))}</span> — <b dir="ltr">${jd(p.jod||0)}</b>${p.sold?" · "+w("نفدت","sold out"):""}${p.hidden?" · "+w("محذوف/مخفي","removed"):""}</summary>
+ box.innerHTML=l.slice(0,shown).map(p=>`<details class="c" data-p="${esc(p.i)}"${p.i==open_?" open":""}><summary><span dir="auto">${esc(p.name||w("منتج جديد","New product"))}</span> — <b dir="ltr">${jd(p.jod||0)}</b>${p.sold?" · "+w("نفدت","sold out"):""}${p.hidden?" · "+w("محذوف/مخفي","removed"):""}</summary>
  ${p.img?`<img class="pf" data-th style="max-height:130px" alt="" src="${esc(p.img)}">`:`<img class="pf" data-th hidden alt="">`}<label>${w("صورة المنتج","Product image")}<input type="file" accept="image/*" data-img></label>${p.own?`<button class="b" data-x="noimg">${w("حذف صورتي","Remove my image")}</button>`:""}
  ${f("name",w("الاسم","Name"),p.name,'dir="auto" maxlength="100"')}${f("desc",w("الوصف","Description"),p.desc,'dir="auto" maxlength="400"')}${f("jod",w("السعر (د.أ)","Price (JOD)"),p.jod,'type="number" min="0" step="0.01"')}${f("old",w("السعر القديم قبل الخصم (اختياري)","Old price (optional)"),p.old,'type="number" min="0" step="0.01"')}
  <label class="l">${w("نفدت الكمية","Sold out")}<input type="checkbox" data-e="sold" ${p.sold?"checked":""}></label>
- <button class="b y" data-x="save">${w("حفظ ونشر","Save and publish")}</button>${p.hidden?`<button class="b" data-x="back">${w("استرجاع المنتج","Restore")}</button>`:`<button class="b r" data-x="remove">${w("حذف المنتج","Delete product")}</button>`}</details>`).join("")+`<small>${w("ظاهر","Showing")} ${Math.min(80,l.length)} / ${l.length}</small>`;
+ <button class="b y" data-x="save">${w("حفظ ونشر","Save and publish")}</button>${p.hidden?`<button class="b" data-x="back">${w("استرجاع المنتج","Restore")}</button>`:`<button class="b r" data-x="remove">${w("حذف المنتج","Delete product")}</button>`}</details>`).join("")+`<small>${w("ظاهر","Showing")} ${Math.min(shown,l.length)} / ${l.length}</small>`+(l.length>shown?`<button class="b" data-x="more">${w("عرض المزيد","Show more")}</button>`:"");
 }
 // قائمة الأسعار اللي بتتحقق منها قواعد Firestore (بيكتبها الأدمن فقط)
 async function publishPrices(){
@@ -800,7 +800,8 @@ d.addEventListener("click",e=>{
  else if(x=="adm"){sel=v;detail()}
  else if(x=="st")setStatus(b,v);
  else if(x=="proof")showProof(b);
- else if(x=="sec"){psec=v;pq="";open_="";drawAdmin()}
+ else if(x=="more"){shown+=80;plist()}
+ else if(x=="sec"){shown=80;psec=v;pq="";open_="";drawAdmin()}
  else if(x=="new")newProduct(b);
  else if(x=="save")edit(b,"save");
  else if(x=="remove")edit(b,"remove");
