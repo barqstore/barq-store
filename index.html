@@ -195,7 +195,9 @@ function list(){
  for(const [i,g] of Object.entries(TUI))out.push({i,g,cat:"topup",plat:TU[g.game].name,reg:"",ok:g.jod>0});
  push(G,"games","Steam");
  for(const [i,g] of Object.entries(window.CU))out.push({i,g,cat:{gift:"cards",apps:"subs",ps:"cards",xbox:"cards"}[g.sec]||g.sec,plat:{ps:"PlayStation",xbox:"Xbox"}[g.sec]||"",reg:"",ok:true});
- return out}
+ const pin=window.PINS?.order||[],key=new Map(out.map((x,n)=>{const p=pin.indexOf(x.i);return[x,p>=0?p:1e6+(x.cat=="games"?x.g.rank??1e6:n)]}));
+ return out.sort((a,b)=>key.get(a)-key.get(b))}
+const picked=k=>{const ids=window.PINS?.[k]||[];if(!ids.length)return[];const m=new Map(list().map(x=>[x.i,x]));return ids.map(i=>m.get(i)).filter(Boolean)};
 const find=i=>list().find(x=>x.i==i);
 const label=x=>x.plat||w(...(CATS[x.cat]||["",""]));
 const cover=x=>{const g=x.g,im=g.image||(g.game&&TUIMG[g.game]);
@@ -208,15 +210,16 @@ const card=x=>`<article class="card"><a href="#p-${x.i}">${cover(x)}</a><div cla
 const gridH=(l,e)=>l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<p class="mu">${e||w("ما في منتجات هون لسا.","No products here yet.")}</p>`;
 const section=(title,body,href)=>`<section class="w"><div class="head"><h2>${title}</h2>${href?`<a href="#${href}">${w("عرض الكل","See all")}</a>`:""}</div>${body}</section>`;
 const info=(a,b,o)=>`<details ${o?"open":""}><summary>${a}</summary>${b}</details>`;
-const games=()=>list().filter(x=>x.cat=="games").sort((a,b)=>(a.g.rank??1e9)-(b.g.rank??1e9));
-const offers=()=>list().filter(x=>x.ok&&(x.g.old?conv(x.g.old/.709):up(conv(x.g.us||0)))>ours(x.g));
+const games=()=>list().filter(x=>x.cat=="games");
+const offers=()=>{const p=picked("offers");return p.length?p:autoOffers()};
+const autoOffers=()=>list().filter(x=>x.ok&&(x.g.old?conv(x.g.old/.709):up(conv(x.g.us||0)))>ours(x.g));
 const loading=()=>state=="ok"?"":`<p class="mu">${state=="loading"?w("عم نجيب أسعار الألعاب...","Loading game prices..."):w("ما قدرنا نجيب أسعار الألعاب.","Could not load game prices.")+` <button class="chip" data-a="retry">${w("جرّب","Retry")}</button>`}</p>`;
 const HERO=`<svg class="art" viewBox="0 0 360 200" aria-hidden="true">${[[20,-12,"#17191f","M7 7h10a5 5 0 0 1 4 8c-1 3-3 2-5-1H8c-2 3-4 4-5 1a5 5 0 0 1 4-8ZM8 9v3M6.5 10.5h3M16 10h.01M18 12h.01"],[230,12,"#17191f","M3 8l4 4 5-7 5 7 4-4-2 11H5Z"],[125,0,"#e50914","M12 3a9 9 0 1 0 .1 0M13 7l-4 6h3l-1 4 4-6h-3Z"]].map(([x,r,f,d])=>`<g transform="translate(${x} ${r?30:18}) rotate(${r} 55 75)"><rect width="110" height="150" rx="14" fill="${f}" stroke="#4a4b52"/><path d="${d}" transform="translate(19 39) scale(3)" stroke="#fff" stroke-width="1.3"/></g>`).join("")}</svg>`;
-const home=()=>{const g=games(),o=offers();return `<div class="hero"><div class="w"><h1>${w("اشحن. العب. بسرعة برق.","Top up. Play. Lightning fast.")}</h1><p>${w("ألعاب رقمية وبطاقات شحن واشتراكات، بأسعار واضحة بالدينار.","Digital games, gift cards and subscriptions with clear prices.")}</p><a class="btn" href="#all">${w("استكشف المنتجات","Browse products")}</a>${HERO}</div></div>`
-+(g.length?`<div class="w ban">${g.slice(0,5).map(x=>`<div class="slide">${cover(x)}<div><h3 dir="auto">${esc(x.g.name)}</h3><div class="pr">${price(x.g)}</div><a class="btn" href="#p-${x.i}">${w("عرض المنتج","View")}</a></div></div>`).join("")}</div>`:"")
-+section(w("الترندات","Trending"),loading()+gridH(g.slice(0,8)),"games")
-+(o.length?section(w("عروض خاصة","Special offers"),gridH(o.slice(0,4)),"offers"):"")
-+section(w("بطاقات الهدايا","Gift cards"),gridH(list().filter(x=>x.i=="ps10"||x.i=="ps50"||x.i=="xb10"||x.i=="xb50")),"cards")
+const home=()=>{const g=games(),o=offers(),tp=picked("trend"),tr=tp.length?tp:g.slice(0,8),cp=picked("cards"),hc=cp.length?cp:list().filter(x=>["ps10","ps50","xb10","xb50"].includes(x.i));return `<div class="hero"><div class="w"><h1>${w("اشحن. العب. بسرعة برق.","Top up. Play. Lightning fast.")}</h1><p>${w("ألعاب رقمية وبطاقات شحن واشتراكات، بأسعار واضحة بالدينار.","Digital games, gift cards and subscriptions with clear prices.")}</p><a class="btn" href="#all">${w("استكشف المنتجات","Browse products")}</a>${HERO}</div></div>`
++(tr.length?`<div class="w ban">${tr.slice(0,5).map(x=>`<div class="slide">${cover(x)}<div><h3 dir="auto">${esc(x.g.name)}</h3><div class="pr">${x.ok?price(x.g):""}</div><a class="btn" href="#p-${x.i}">${w("عرض المنتج","View")}</a></div></div>`).join("")}</div>`:"")
++section(w("الترندات","Trending"),loading()+gridH(tr),"games")
++(o.length?section(w("عروض خاصة","Special offers"),gridH(picked("offers").length?o:o.slice(0,4)),"offers"):"")
++section(w("بطاقات الهدايا","Gift cards"),gridH(hc),"cards")
 +section(w("كيف تطلب","How to order"),[[w("اختر منتجك وأضفه للسلة","Add a product to your cart"),""],[w("سجّل دخول وأنشئ الطلب","Sign in and create the order"),""],[w("حوّل عبر CliQ وابعت الوصل على إنستغرام","Transfer with CliQ and send the receipt on Instagram"),""],[w("بنتأكد من التحويل وبنسلمك","We verify and deliver"),""]].map(([a],n)=>`<p><b class="num">${n+1}</b> ${a}</p>`).join(""))
 +section(w("آراء العملاء","Reviews"),`<p class="mu">${w("لا توجد تقييمات بعد. تظهر هنا آراء المشترين الحقيقيين فقط.","No reviews yet. Only real buyers' reviews appear here.")}</p>`)
 +section(w("الأسئلة الشائعة","FAQ"),info(w("كيف أدفع؟","How do I pay?"),w("أنشئ طلبك من السلة، حوّل عبر CliQ، وابعت الوصل على إنستغرام.","Create an order from the cart, transfer with CliQ and send the receipt on Instagram."))+info(w("متى أستلم طلبي؟","When do I get my order?"),w("بعد التأكد من وصول التحويل، وبتشوفه بصفحة طلباتك.","After we confirm the transfer, in My orders."))+info(w("شو يعني منطقة البطاقة؟","What is a card region?"),w("البطاقة بتشتغل على حساب من نفس منطقتها، فتأكد قبل الشراء.","A card works on an account from the same region.")))};
@@ -422,6 +425,7 @@ html.lt #ord :is(.amt,.st:not(.rejected,.delivered)){color:#b00710!important}htm
 #tab .nb{position:absolute;top:2px;inset-inline-end:18%;background:#e50914;color:#fff;font:700 11px/18px sans-serif;min-width:18px;border-radius:9px}#tab .nb:empty{display:none}
 #ord .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#ord .chips2 button{background:#1b1b1f;border:1px solid #333;color:inherit;border-radius:10px;padding:6px 10px;min-height:40px}#ord .chips2 button[aria-pressed=true]{background:#e50914;color:#fff}#ord summary{cursor:pointer;font-weight:600}
 #ord .mini{width:86px;aspect-ratio:460/215;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline:6px;pointer-events:none}#ord .drop{border:2px dashed #e50914!important;background:#e5091422!important}
+#ord .row_{display:flex;align-items:center;gap:6px;padding:8px;cursor:grab}#ord .row_ span{flex:1;min-width:0}#ord .row_ button{background:#1b1b1f;border:1px solid #333;color:inherit;border-radius:8px;min-width:38px;min-height:40px;padding:0}
 .ftk{display:block;margin:14px auto 0;padding:0 24px;background:#121212;color:#fff;border:1px solid #e50914}
 html.lt .ftk{background:#fff;color:#111}
 </style>
@@ -461,7 +465,7 @@ function applyCat(){
  }
 }
 function setCat(c){
- CAT={items:c.items||{},custom:c.custom||[]};
+ CAT={items:c.items||{},custom:c.custom||[],lists:c.lists||{}};window.PINS=CAT.lists;
  window.CU=Object.fromEntries(CAT.custom.filter(p=>!p.hidden&&p.jod>0).map(p=>[p.id,{name:p.name,jod:p.jod,image:p.image||NOIMG,desc:p.desc||"",sec:p.sec,old:p.old||0,sold:!!p.sold}]));
  window.CATV=++catv;grid();
 }
@@ -647,10 +651,11 @@ function openNotes(){
  wr("barqNotes_"+user.uid,l.map(n=>({...n,unread:0})));badges();
 }
 
-const tabs=()=>`<div class="tabs">${[["orders","الطلبات","Orders"],["products","المنتجات","Products"],["stats","الإحصائيات","Stats"]].map(([k,a,e])=>`<button data-x="tab" data-v="${k}" aria-pressed="${k==tab}">${w(a,e)}</button>`).join("")}</div>${adErr?`<p class="err">${errText({code:adErr})}</p>`:""}`;
+const tabs=()=>`<div class="tabs">${[["orders","الطلبات","Orders"],["products","المنتجات","Products"],["arr","الترتيب","Arrange"],["stats","الإحصائيات","Stats"]].map(([k,a,e])=>`<button data-x="tab" data-v="${k}" aria-pressed="${k==tab}">${w(a,e)}</button>`).join("")}</div>${adErr?`<p class="err">${errText({code:adErr})}</p>`:""}`;
 function drawAdmin(){
  const T=w("لوحة الإدارة","Admin panel");
  if(tab=="orders"){frame(T,tabs()+`<input data-a="q" type="search" placeholder="${w("رقم الطلب، الاسم، الهاتف","Order no, name, phone")}" value="${esc(flt.q)}"><select data-a="s"><option value="">${w("كل الحالات","All statuses")}</option>${Object.keys(ST).map(s=>`<option value="${s}"${flt.s==s?" selected":""}>${stName(s)}</option>`).join("")}</select><div class="g2"><label>${w("من تاريخ","From")}<input type="date" data-a="from" value="${flt.from}"></label><label>${w("إلى تاريخ","To")}<input type="date" data-a="to" value="${flt.to}"></label></div><div id="alist" style="margin-top:12px"></div>`);list()}
+ else if(tab=="arr"){frame(T,tabs()+`<div class="chips2">${Object.entries(LISTS).map(([k,[a,e]])=>`<button data-x="lst" data-v="${k}" aria-pressed="${k==lk}">${w(a,e)}</button>`).join("")}</div><small>${w(...LISTS[lk].slice(2))}</small><input data-a="aq" type="search" placeholder="${w("ابحث عن منتج لتضيفه","Search a product to add")}" value="${esc(aq)}"><div id="ares"></div><p class="err" id="perr" role="alert"></p><div id="alst"></div>`);arrange()}
  else if(tab=="products"){frame(T,tabs()+`<div class="chips2">${Object.entries(SECS).map(([k,[a,e]])=>`<button data-x="sec" data-v="${k}" aria-pressed="${k==psec}">${w(a,e)}</button>`).join("")}</div><button class="b y" data-x="new">+ ${w("إضافة منتج بهذا القسم","Add a product here")}</button><input data-a="pq" type="search" placeholder="${w("ابحث","Search")}" value="${esc(pq)}"><p class="err" id="perr" role="alert"></p><small>${w("على الكمبيوتر: اسحب الصورة واتركها فوق المنتج، بتنحفظ لحالها.","On a computer: drag an image onto a product to save it.")}</small><div id="plist"></div>`);plist()}
  else{const sold=all.filter(o=>SOLD.includes(o.status)),today=new Date().toDateString(),top={};sold.forEach(o=>(o.items||[]).forEach(x=>top[x.name]=(top[x.name]||0)+Number(x.qty)));
   const row=(a,b)=>`<div class="l"><span>${a}</span><b dir="ltr">${b}</b></div>`;
@@ -726,6 +731,31 @@ async function saveCat(btn,change){
  try{let next;await limit(F.runTransaction(fb.db,async tx=>{const s=await tx.get(ref);next=s.exists()?JSON.parse(s.data().json):{};next.items||={};next.custom||=[];change(next);if(new Blob([JSON.stringify(next)]).size>950000)throw new Error(w("الصور صارت كثيرة على المساحة المتاحة. احذف بعض الصور.","Too many images for the available space. Remove some."));tx.set(ref,{json:JSON.stringify(next),updatedAt:F.serverTimestamp()})}));setCat(next);await publishPrices();plist();q_("#perr").textContent=w("انحفظ ✓","Saved ✓");btn.disabled=false}
  catch(e){btn.disabled=false;err.textContent=errText(e)}
 }
+const LISTS={order:["الترتيب الافتراضي","Default order","المنتجات اللي هون بتطلع أول إشي بالمتجر بنفس ترتيبك، والباقي وراها.","These show first in the store, in your order."],
+ trend:["الترندات","Trending","اللي بتختاره بيظهر بالترندات وبالشريط فوق بالرئيسية. إذا فاضي بيتعبى لحاله.","Shown in Trending on the home page. Empty means automatic."],
+ offers:["العروض","Offers","اللي بتختاره بيظهر بصفحة العروض وبالعروض الخاصة بالرئيسية. إذا فاضي بتظهر الخصومات لحالها.","Shown on the Offers page and home. Empty means automatic."],
+ cards:["بطاقات الرئيسية","Home cards","البطاقات أو المنتجات اللي تحت عنوان «بطاقات الهدايا» بالرئيسية.","Items under Gift cards on the home page."]};
+let lk="order",aq="",from=-1;
+const ids=()=>[...(CAT.lists?.[lk]||[])];
+const pname=i=>find(i)?.g.name||i;
+function arrange(){
+ const box=q_("#alst");if(!box)return;const l=ids();
+ box.innerHTML=l.map((i,n)=>`<div class="c row_" draggable="true" data-n="${n}"><b>${n+1}</b><span dir="auto">${esc(pname(i))}</span><button data-x="mv" data-v="${n}|0" aria-label="${w("للأول","To top")}">⤒</button><button data-x="mv" data-v="${n}|${n-1}" aria-label="${w("فوق","Up")}">▲</button><button data-x="mv" data-v="${n}|${n+1}" aria-label="${w("تحت","Down")}">▼</button><button data-x="unpick" data-v="${n}" aria-label="${w("شيل","Remove")}">✕</button></div>`).join("")||`<p>${w("القائمة فاضية. ابحث فوق وضيف.","Empty. Search above to add.")}</p>`;
+ search_();
+}
+function search_(){
+ const box=q_("#ares");if(!box)return;const k=aq.trim().toLowerCase(),have=new Set(ids());
+ box.innerHTML=k?window.list().filter(x=>!have.has(x.i)&&(x.g.name+" "+x.plat).toLowerCase().includes(k)).slice(0,8).map(x=>`<button class="b" data-x="pick" data-v="${esc(x.i)}">+ <span dir="auto">${esc(x.g.name)}</span></button>`).join("")||`<small>${w("ما في نتائج.","No results.")}</small>`:"";
+}
+async function change(btn,fn){
+ const k=lk;await saveCat(btn,cat=>{cat.lists||={};const a=[...(cat.lists[k]||[])];fn(a);cat.lists[k]=a.slice(0,200)});arrange();
+}
+const move=(btn,a,b)=>change(btn,l=>{if(b<0||b>=l.length||a==b)return;const[x]=l.splice(a,1);l.splice(b,0,x)});
+d.addEventListener("dragstart",e=>{const r=e.target.closest?.("[data-n]");if(r){from=+r.dataset.n;e.dataTransfer.setData("text/plain",r.dataset.n)}});
+d.addEventListener("dragover",e=>{if(from>=0&&e.target.closest("[data-n]"))e.preventDefault()});
+d.addEventListener("drop",e=>{const r=e.target.closest("[data-n]");if(from<0||!r)return;e.preventDefault();const a=from;from=-1;move(r.querySelector("button"),a,+r.dataset.n)});
+d.addEventListener("dragend",()=>from=-1);
+
 const pimg={};
 async function shrink(file){
  const url=URL.createObjectURL(file),im=new Image();
@@ -819,6 +849,10 @@ d.addEventListener("click",e=>{
  else if(x=="adm"){sel=v;detail()}
  else if(x=="st")setStatus(b,v);
  else if(x=="proof")showProof(b);
+ else if(x=="lst"){lk=v;aq="";drawAdmin()}
+ else if(x=="pick"){aq="";q_('[data-a="aq"]').value="";change(b,l=>{if(!l.includes(v))l.push(v)})}
+ else if(x=="unpick")change(b,l=>l.splice(+v,1));
+ else if(x=="mv"){const[a,to]=v.split("|").map(Number);move(b,a,to)}
  else if(x=="more"){shown+=80;plist()}
  else if(x=="sec"){shown=80;psec=v;pq="";open_="";drawAdmin()}
  else if(x=="new")newProduct(b);
@@ -829,7 +863,7 @@ d.addEventListener("click",e=>{
 });
 d.addEventListener("submit",e=>{e.preventDefault();createOrder(e.target.querySelector("button"))});
 d.addEventListener("input",e=>{const t=e.target;if(t.dataset.f)form[t.dataset.f]=t.value;
- if(t.dataset.a=="pq"){pq=t.value;plist()}else if(t.dataset.a){flt[t.dataset.a]=t.value;list()}});
+ if(t.dataset.a=="aq"){aq=t.value;search_()}else if(t.dataset.a=="pq"){pq=t.value;plist()}else if(t.dataset.a){flt[t.dataset.a]=t.value;list()}});
 d.addEventListener("change",async e=>{const t=e.target;
  if(t.matches("[data-img]")&&t.files[0]){const c=t.closest("[data-p]");try{const u=await shrink(t.files[0]);pimg[c.dataset.p]=u;const th=c.querySelector("[data-th]");th.src=u;th.hidden=false;th.style.maxHeight="130px"}catch{q_("#perr").textContent=w("ما قدرنا نقرأ الصورة.","Could not read the image.")}return}if(!t.matches("[data-file]")||!t.files[0])return;
  const err=q_(".err"),btn=q_('[data-x="upload"]');file=null;btn.disabled=true;err.textContent="";q_("#prev").innerHTML="";
