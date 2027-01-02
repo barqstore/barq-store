@@ -215,9 +215,9 @@ const home=()=>{const g=games(),o=offers();return `<div class="hero"><div class=
 +section(w("الترندات","Trending"),loading()+gridH(g.slice(0,8)),"games")
 +(o.length?section(w("عروض خاصة","Special offers"),gridH(o.slice(0,4)),"offers"):"")
 +section(w("بطاقات الهدايا","Gift cards"),gridH(list().filter(x=>x.i=="ps10"||x.i=="ps50"||x.i=="xb10"||x.i=="xb50")),"cards")
-+section(w("كيف تطلب","How to order"),[[w("اختر منتجك وأضفه للسلة","Add a product to your cart"),""],[w("سجّل دخول وأنشئ الطلب","Sign in and create the order"),""],[w("حوّل عبر CliQ وارفع صورة الإيصال","Transfer with CliQ and upload the receipt"),""],[w("بنتأكد من التحويل وبنسلمك","We verify and deliver"),""]].map(([a],n)=>`<p><b class="num">${n+1}</b> ${a}</p>`).join(""))
++section(w("كيف تطلب","How to order"),[[w("اختر منتجك وأضفه للسلة","Add a product to your cart"),""],[w("سجّل دخول وأنشئ الطلب","Sign in and create the order"),""],[w("حوّل عبر CliQ وابعت الوصل على إنستغرام","Transfer with CliQ and send the receipt on Instagram"),""],[w("بنتأكد من التحويل وبنسلمك","We verify and deliver"),""]].map(([a],n)=>`<p><b class="num">${n+1}</b> ${a}</p>`).join(""))
 +section(w("آراء العملاء","Reviews"),`<p class="mu">${w("لا توجد تقييمات بعد. تظهر هنا آراء المشترين الحقيقيين فقط.","No reviews yet. Only real buyers' reviews appear here.")}</p>`)
-+section(w("الأسئلة الشائعة","FAQ"),info(w("كيف أدفع؟","How do I pay?"),w("أنشئ طلبك من السلة، حوّل عبر CliQ، وارفع صورة الإيصال.","Create an order from the cart, transfer with CliQ and upload the receipt."))+info(w("متى أستلم طلبي؟","When do I get my order?"),w("بعد التأكد من وصول التحويل، وبتشوفه بصفحة طلباتك.","After we confirm the transfer, in My orders."))+info(w("شو يعني منطقة البطاقة؟","What is a card region?"),w("البطاقة بتشتغل على حساب من نفس منطقتها، فتأكد قبل الشراء.","A card works on an account from the same region.")))};
++section(w("الأسئلة الشائعة","FAQ"),info(w("كيف أدفع؟","How do I pay?"),w("أنشئ طلبك من السلة، حوّل عبر CliQ، وابعت الوصل على إنستغرام.","Create an order from the cart, transfer with CliQ and send the receipt on Instagram."))+info(w("متى أستلم طلبي؟","When do I get my order?"),w("بعد التأكد من وصول التحويل، وبتشوفه بصفحة طلباتك.","After we confirm the transfer, in My orders."))+info(w("شو يعني منطقة البطاقة؟","What is a card region?"),w("البطاقة بتشتغل على حساب من نفس منطقتها، فتأكد قبل الشراء.","A card works on an account from the same region.")))};
 const pick=(id,first,l)=>`<select class="f" data-f="${id}" aria-label="${first}"><option value="">${first}</option>${l.map(([v,n])=>`<option value="${v}" ${F[id]===v?"selected":""}>${n}</option>`).join("")}</select>`;
 function shop(c){
  let l=c=="offers"?offers():c=="all"?list():list().filter(x=>x.cat==c);
@@ -554,9 +554,9 @@ function openOrder(no_,fallback){
  <div class="l"><div><small>CliQ Alias</small><b dir="ltr">${esc(CLIQ.alias)}</b></div>${copy(CLIQ.alias)}</div>
  <div class="l"><div><small>${w("اسم المستفيد","Beneficiary")}</small><b dir="ltr">${esc(CLIQ.name)}</b></div></div>
  <div class="l"><div><small>${w("البنك","Bank")}</small><b>${w(...CLIQ.bank)}</b></div></div>
- <ol><li>${w("افتح تطبيق البنك أو المحفظة واختار CliQ.","Open your bank or wallet app and choose CliQ.")}</li><li>${w("اكتب الاسم المستعار وتأكد إن اسم المستفيد مطابق.","Enter the alias and check the beneficiary name matches.")}</li><li>${w("حوّل المبلغ، وخذ لقطة شاشة للإيصال.","Send the amount and screenshot the receipt.")}</li><li>${w("ارفع الصورة هنا. التأكيد بيصير بعد ما نتأكد من وصول المبلغ.","Upload it here. We confirm only after the money arrives.")}</li></ol></div>
- <div class="c"><label>${w("صورة الإيصال (JPG أو PNG)","Receipt image (JPG or PNG)")}<input type="file" data-file accept="image/jpeg,image/png"></label><div id="prev"></div><label>${w("اسم المحوّل (اختياري)","Sender name (optional)")}<input data-f="sender" maxlength="60" value="${esc(form.sender||"")}"></label><p class="err" role="alert"></p><button class="b y" data-x="upload" disabled>${w("إرسال الإيصال للمراجعة","Send receipt for review")}</button></div>`:
- o.status=="review"?`<div class="c ok">${w("وصلنا الإيصال. بنطابقه مع الحساب وبتتحدث الحالة هون لحالها.","Receipt received. We will match it with our account; the status updates here.")}</div>`:""}
+ <ol><li>${w("افتح تطبيق البنك أو المحفظة واختار CliQ.","Open your bank or wallet app and choose CliQ.")}</li><li>${w("اكتب الاسم المستعار وتأكد إن اسم المستفيد مطابق.","Enter the alias and check the beneficiary name matches.")}</li><li>${w("حوّل المبلغ، وخذ لقطة شاشة للإيصال.","Send the amount and screenshot the receipt.")}</li><li>${w("ابعت الصورة إلنا على إنستغرام. التأكيد بيصير بعد ما نتأكد من وصول المبلغ.","Send it to us on Instagram. We confirm only after the money arrives.")}</li></ol></div>
+ <div class="c"><label>${w("اسم المحوّل (اختياري)","Sender name (optional)")}<input data-f="sender" maxlength="60" value="${esc(form.sender||"")}"></label><p>${w("اكبس الزر: بتنتسخ رسالة برقم طلبك، الصقها بالمحادثة وابعت معها صورة الوصل.","Tap the button: a message with your order number is copied. Paste it in the chat and attach the receipt.")}</p><p class="err" role="alert"></p><a class="b y" data-x="sent" href="${IG}" target="_blank" rel="noopener">${w("حوّلت — أرسل الوصل على إنستغرام","Paid — send the receipt on Instagram")}</a></div>`:
+ o.status=="review"?`<div class="c ok">${w("تأكد إنك بعتت الوصل على إنستغرام مع رقم الطلب. بعد المطابقة بتتحدث الحالة هون.","Make sure you sent the receipt on Instagram with your order number. The status updates here after we check.")}</div>`:""}
  <div class="c">${(o.items||[]).map(x=>`<div class="l"><span dir="auto">${esc(x.name)} × ${Number(x.qty)}</span><b dir="ltr">${jd(x.jod*x.qty)}</b></div>`).join("")}<div class="l"><b>${w("المجموع","Total")}</b><b dir="ltr">${jd(o.total)}</b></div></div>
  <a class="b" style="display:block;text-align:center;color:#e50914" href="${IG}" target="_blank" rel="noopener">${w("تواصل معنا على إنستغرام","Message us on Instagram")}</a>`,"track");
 }
@@ -585,6 +585,17 @@ async function upload(btn){
  }catch(e){btn.disabled=false;btn.textContent=w("إعادة المحاولة","Try again");err.textContent=errText(e)}
 }
 
+// الوصل ما بينحفظ بالموقع: بس بنعلّم الطلب "بانتظار المراجعة"
+async function sent(){
+ const F=fb.F,no_=cur,o=mine.find(x=>x.no==no_);
+ navigator.clipboard?.writeText(w("وصل التحويل لطلب ","Transfer receipt for order ")+no_+(o?" — "+jd(o.total):"")).catch(()=>{});
+ try{await limit(F.runTransaction(fb.db,async tx=>{
+   tx.set(F.doc(fb.db,"proofs",no_),{uid:user.uid,data:"data:image/jpeg;base64,"+"A".repeat(100),at:F.serverTimestamp()}); // علامة فارغة تطلبها القواعد، مش صورة
+   tx.update(F.doc(fb.db,"orders",no_),{status:"review",sender:(form.sender||"").trim(),proofAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()})}));
+  openOrder(no_,o&&{...o,status:"review"});
+ }catch(e){const m=q_(".err");if(m)m.textContent=errText(e)}
+}
+
 /* ---------- 3) تتبع الطلبات ---------- */
 async function openTrack(){
  const T=w("طلباتي","My orders");if(!await need(T))return;view="track";
@@ -607,7 +618,7 @@ function openAdmin(){if(!admin)return;view="admin";sel="";watchAll();drawAdmin()
 
 /* ---------- الإشعارات (طول ما الموقع مفتوح، واللي فاتك بيظهر لما ترجع) ---------- */
 const rd=(k,v)=>{try{return JSON.parse(localStorage[k])??v}catch{return v}},wr=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
-const NT={new:["طلب جديد","New order"],proof:["إثبات دفع جديد","New payment proof"],paid:ST.paid,preparing:ST.preparing,delivered:ST.delivered,rejected:ST.rejected};
+const NT={new:["طلب جديد","New order"],proof:["زبون بيقول إنه حوّل","Customer reported payment"],paid:ST.paid,preparing:ST.preparing,delivered:ST.delivered,rejected:ST.rejected};
 const notes=()=>user?rd("barqNotes_"+user.uid,[]):[];
 function watchChanges(role,list_){
  if(!user)return;const key="barqSeen"+role+"_"+user.uid,seen=rd(key,null),next={},add=[];
@@ -657,7 +668,7 @@ function detail(){
  <div class="c"><b dir="auto">${esc(o.name)}</b><div><a style="color:#e50914" dir="ltr" href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div><div dir="ltr">${esc(o.email)}</div>${o.note?`<small dir="auto">${esc(o.note)}</small>`:""}${o.sender?`<div>${w("المحوّل: ","Sender: ")}<span dir="auto">${esc(o.sender)}</span></div>`:""}</div>
  <div class="c">${(o.items||[]).map(x=>`<div class="l"><span dir="auto">${esc(x.name)} × ${Number(x.qty)}<small dir="ltr">${esc(ITEM(x.id)?.name||x.id)}</small></span><b dir="ltr">${jd(x.jod*x.qty)}</b></div>`).join("")}<div class="amt">${jd(o.total)}</div>
  ${bad.length||calc!=o.total?`<p class="err">⚠️ ${w("انتبه: السعر أو الاسم بالطلب مختلف عن المتجر الحالي. راجع قبل التأكيد:","Warning: price or name differs from the current store. Check before confirming:")} ${bad.map(x=>`<br><span dir="auto">${esc(x.name)}</span>: <span dir="ltr">${nowPrice(x.id)==null?"?":jd(nowPrice(x.id))}</span>`).join("")}</p>`:`<small>✓ ${w("الأسعار مطابقة للمتجر","Prices match the store")}</small>`}</div>
- <div class="c">${o.proofAt?`<button class="b" data-x="proof">${w("عرض صورة الإيصال","Show receipt image")}</button><div id="proof"></div><small>${w("الصورة لحالها مش دليل. تأكد من وصول المبلغ بحسابك.","The image alone is not proof. Check your bank account.")}</small>`:`<small>${w("الزبون لسا ما رفع إيصال.","No receipt uploaded yet.")}</small>`}</div>
+ <div class="c"><small>${o.proofAt?w("الزبون بيقول إنه حوّل. دوّر على الوصل بإنستغرام برقم الطلب، وتأكد من وصول المبلغ بحسابك.","The customer says they paid. Find the receipt on Instagram by order number and check your account."):w("الزبون لسا ما أكد التحويل.","The customer has not reported payment yet.")}</small></div>
  <div class="c"><p class="err" role="alert"></p>${o.status=="review"?act.review:act[o.status]?deliver:`<small>${w("بانتظار الزبون.","Waiting for the customer.")}</small>`}</div>`,"admin");
 }
 async function setStatus(btn,to){
@@ -714,9 +725,9 @@ function addProduct(btn){
 /* ---------- الخصوصية والاسترجاع والشروط ---------- */
 const PAGES={
 privacy:[["سياسة الخصوصية","Privacy policy"],[
-["شو بنجمع","What we collect"],["الاسم ورقم الهاتف والبريد، تفاصيل طلبك، واسم المحوّل إذا كتبته، وصورة إيصال التحويل.","Name, phone, email, order details, sender name if given, and your transfer receipt image."],
+["شو بنجمع","What we collect"],["الاسم ورقم الهاتف والبريد، تفاصيل طلبك، واسم المحوّل إذا كتبته، وصورة الوصل بتبعتها إنت على إنستغرام وما بنحفظها بالموقع.","Name, phone, email, order details, sender name if given, The receipt is sent by you on Instagram and is not stored on the site."],
 ["ليش","Why"],["لتنفيذ طلبك، والتأكد من وصول الدفع، والتواصل معك.","To fulfil your order, verify payment and contact you."],
-["وين بتنحفظ","Where"],["على خدمات Google Firebase. بيانات الطلب والإيصال بيشوفها صاحب الحساب وإدارة المتجر.","On Google Firebase. Orders and receipts are visible to you and the store admin."],
+["وين بتنحفظ","Where"],["على خدمات Google Firebase. بيانات الطلب بيشوفها صاحب الحساب وإدارة المتجر.","On Google Firebase. Orders are visible to you and the store admin."],
 ["على جهازك","On your device"],["بنحفظ السلة والمفضلة وإعداداتك بمتصفحك.","Your cart, wishlist and settings are kept in your browser."],
 ["حقوقك","Your choices"],["بتقدر تطلب تعديل أو حذف بياناتك برسالة على إنستغرام. ممكن نحتفظ بسجل الطلبات للمحاسبة وحل الخلافات.","Message us on Instagram to correct or delete your data. Order records may be kept for accounting and disputes."]]],
 refund:[["سياسة الاسترجاع","Refund policy"],[
@@ -726,7 +737,7 @@ refund:[["سياسة الاسترجاع","Refund policy"],[
 ["كود ما اشتغل","Faulty code"],["راسلنا برقم الطلب وصورة الخطأ، وبعد التحقق بنبدله أو بنرجّع المبلغ.","Send the order number and a screenshot; after checking we replace it or refund."],
 ["منطقة الحساب","Region"],["تأكد من منطقة البطاقة قبل الشراء؛ اختيار منطقة غلط مش سبب للاسترجاع بعد التسليم.","Check the card region before buying; a wrong region is not refundable after delivery."]]],
 terms:[["الشروط والأحكام","Terms"],[
-["الطلب","Orders"],["الطلب بيتأكد بس بعد ما نتأكد من وصول المبلغ. رفع صورة الإيصال لحاله مش تأكيد دفع.","An order is confirmed only after we verify the money arrived. A receipt image alone is not confirmation."],
+["الطلب","Orders"],["الطلب بيتأكد بس بعد ما نتأكد من وصول المبلغ. إرسال الوصل لحاله مش تأكيد دفع.","An order is confirmed only after we verify the money arrived. A receipt image alone is not confirmation."],
 ["الأسعار","Prices"],["الدفع بالدينار الأردني، وأسعار العملات الثانية تقريبية. السعر المعتمد هو سعر وقت إنشاء الطلب.","Payment is in JOD; other currencies are approximate. The price at order creation applies."],
 ["مسؤوليتك","Your responsibility"],["اكتب بيانات صحيحة، وتأكد إن المنتج بيناسب حسابك ومنطقتك.","Give correct details and check the product suits your account and region."],
 ["الرفض","Rejection"],["ممكن نرفض طلب إذا ما وصل المبلغ أو ما طابق، مع ذكر السبب.","We may reject an order if payment is missing or does not match, stating why."],
@@ -745,6 +756,7 @@ d.addEventListener("click",e=>{
  else if(x=="track")openTrack();
  else if(x=="order")openOrder(v);
  else if(x=="copy"){navigator.clipboard?.writeText(v).then(()=>b.textContent=w("انتسخ","Copied"),()=>{})}
+ else if(x=="sent")sent();
  else if(x=="upload")upload(b);
  else if(x=="notes")openNotes();
  else if(x=="wish"){d.close();setTimeout(()=>location.hash="fav",100)}
