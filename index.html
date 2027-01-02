@@ -73,7 +73,6 @@ footer{margin-top:36px;padding:24px 0 40px;border-top:2px solid var(--r)}
 html{overflow-x:hidden}nav a{min-height:36px}
 #q[hidden]{display:none}
 #ord .b,#ord .oh button{border-radius:10px}
-#acc::after{content:"حسابي";margin-inline-start:4px}html[lang=en] #acc::after{content:"Account"}
 @media(min-width:800px){#tab{left:50%;right:auto;transform:translateX(-50%);width:520px;border-radius:14px 14px 0 0}}
 header .bar a.logo{font-size:16px}.ic b,#ncb{font:700 11px sans-serif}
 .cv.brand{flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(140deg,#e50914,#3a0608)}
@@ -82,11 +81,11 @@ header .bar a.logo{font-size:16px}.ic b,#ncb{font:700 11px sans-serif}
 .pr{direction:inherit}.chips{margin-bottom:10px}.num{display:inline-block;width:28px;height:28px;border-radius:8px;background:var(--r);color:#fff;text-align:center}
 .note2{color:var(--m)}.two .cv{align-self:start}.card .row{grid-template-columns:1fr auto}.cv img{border-radius:inherit}
 .line .th .cv{padding:2px}.line .th .cv span{font-size:10px}.line .th small{display:none}
-#toast{bottom:64px}
+
 #tab{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#090a0df7;border-top:1px solid var(--l);z-index:10;padding-bottom:env(safe-area-inset-bottom,0px)}
 #tab>*{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;background:none;border:0;font-size:12px;color:var(--m);cursor:pointer}
 #ncb{position:absolute;top:4px;inset-inline-end:16%;background:var(--r);color:#fff;border-radius:9px;min-width:18px;text-align:center}#ncb:empty{display:none}
-body{padding-bottom:64px}
+#acc{position:relative;min-width:44px}#acc .nb{position:absolute;top:-6px;inset-inline-end:-6px;background:#e50914;color:#fff;font:700 11px/18px sans-serif;min-width:18px;border-radius:9px}#acc .nb:empty{display:none}.bar .ic{flex:none;padding-inline:8px}.bar .logo{white-space:nowrap}@media(max-width:380px){.bar{gap:4px}header .bar a.logo{font-size:13px}}
 #lg{width:min(92vw,400px);background:#17191f;color:#fff;border:1px solid #2a2d36;border-radius:14px;padding:22px}
 #lg::backdrop,#ord::backdrop{background:#000b}
 #lg .t{display:flex;justify-content:space-between;font-size:22px;font-weight:700}
@@ -103,6 +102,7 @@ html.lt .cv:not(.brand){background:#e9e9ee}
 <header><div class="w"><div class="bar">
 <a class="logo" href="#"><bdi dir="ltr">BARQ <b>STORE</b></bdi> | برق</a>
 <button class="ic" data-a="search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button class="ic" id="acc" type="button" aria-label="حسابي">👤</button>
 <a class="ic" href="#fav" aria-label="المفضلة">♡ <span id="nf"></span></a>
 <a class="ic" href="#cart" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01"/></svg> <span id="nc"></span></a>
 </div>
@@ -116,7 +116,7 @@ html.lt .cv:not(.brand){background:#e9e9ee}
 <div class="row"><button class="chip" data-page="terms" data-ar="الشروط" data-en="Terms"></button><button class="chip" data-page="refund" data-ar="سياسة الاسترجاع" data-en="Refunds"></button><button class="chip" data-page="privacy" data-ar="الخصوصية" data-en="Privacy"></button><a class="chip" target="_blank" rel="noopener" href="https://ig.me/m/barq_storejo" data-ar="إنستغرام" data-en="Instagram"></a></div>
 </footer>
 <div id="toast" role="status"></div>
-<nav id="tab"><button data-a="home" data-ar="الرئيسية" data-en="Home"></button><a href="#all" data-ar="المنتجات" data-en="Products"></a><button data-a="search" data-ar="بحث" data-en="Search"></button><a href="#cart"><span data-ar="السلة" data-en="Cart"></span><b id="ncb"></b></a><button id="acc" type="button">👤</button></nav>
+
 <dialog id="lg" dir="rtl">
 <div class="t"><span id="lgh">تسجيل الدخول</span><button id="lgx" aria-label="إغلاق">✕</button></div>
 <form id="lgf"><div class="x" hidden><label for="lgfn">الاسم الكامل</label><input id="lgfn" autocomplete="name" maxlength="60"></div><label for="lge">البريد الإلكتروني</label><input id="lge" type="email" dir="ltr" placeholder="your@email.com" required><div id="lgpw"><label for="lgp" style="display:block;margin-top:10px">كلمة السر</label><input id="lgp" type="password" dir="ltr" minlength="6" autocomplete="current-password" required></div><div class="x" hidden><label for="lgp2" style="display:block;margin-top:10px">تأكيد كلمة السر</label><input id="lgp2" type="password" dir="ltr" autocomplete="new-password"></div><button class="m" id="lgsub">دخول</button><button type="button" id="lgn" class="k">إنشاء حساب جديد</button><button type="button" id="lgr" class="k">نسيت كلمة السر؟</button></form>
@@ -287,7 +287,7 @@ function grid(){
  document.querySelectorAll("[data-ar]").forEach(e=>e.textContent=w(e.dataset.ar,e.dataset.en));
  $("q").placeholder=w("ابحث عن لعبة أو بطاقة أو اشتراك","Search games, cards, subscriptions");
  $("lang").textContent=w("EN","ع");$("cur").value=curName;
- $("nf").textContent=S.fav.filter(ITEM).length||"";const n=items().reduce((a,i)=>a+qty(i),0);$("nc").textContent=n||"";$("ncb").textContent=n||""}
+ $("nf").textContent=S.fav.filter(ITEM).length||"";const n=items().reduce((a,i)=>a+qty(i),0);$("nc").textContent=n||""}
 let timer;const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("on"),1800)};
 async function load(){
  state="loading";
@@ -633,7 +633,7 @@ function watchChanges(role,list_){
  if(view=="notes"&&d.open)openNotes();
 }
 function pop(text){const n=document.createElement("div");n.className="bn";n.setAttribute("role","status");n.textContent="🔔 "+text;(d.open?d:document.body).append(n);setTimeout(()=>n.remove(),6000)}
-function badges(){const c=notes().filter(n=>n.unread).length,b=$("tab")?.children[4];if(!b)return;let e=b.querySelector(".nb");if(!e){e=document.createElement("b");e.className="nb";b.append(e)}e.textContent=c||""}
+function badges(){const c=notes().filter(n=>n.unread).length,b=$("acc");if(!b)return;let e=b.querySelector(".nb");if(!e){e=document.createElement("b");e.className="nb";b.append(e)}e.textContent=c||""}
 function openNotes(){
  view="notes";const l=notes();
  frame(w("الإشعارات","Notifications"),(window.Notification&&Notification.permission=="default"?`<button class="b y" data-x="perm">${w("تفعيل إشعارات الجهاز","Enable device notifications")}</button>`:"")+(l.map(n=>`<button class="b" data-x="${n.a?"goadm":"order"}" data-v="${esc(n.no)}"><span class="l"><span>${n.unread?"● ":""}${esc(w(...(NT[n.k]||[n.k,n.k])))}</span><b dir="ltr">${esc(n.no)}</b></span><small>${new Date(n.at).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"})}</small></button>`).join("")||`<p>${w("ما في إشعارات.","No notifications.")}</p>`)+`<small>${w("الإشعارات بتوصل والموقع مفتوح، واللي فاتك بيظهر أول ما ترجع.","Alerts arrive while the site is open; missed ones show when you return.")}</small>`);
