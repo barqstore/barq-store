@@ -95,6 +95,8 @@ html.lt{color-scheme:light;--s:#f6f6f7;--l:#e3e3e8;--m:#5f6370}
 html.lt body,html.lt header,html.lt #tab,html.lt body::before{background:#fff;color:#111}
 html.lt :is(#lg,#lg input,#lg .k,.card,select){background:#f6f6f7;color:#111}
 html.lt .cv:not(.brand){background:#e9e9ee}
+.cv{aspect-ratio:460/215}.cv img{object-fit:cover;object-position:center}
+.cv.brand{padding:6px}.cv.brand span{font-size:clamp(18px,5vw,28px)}.line .th{width:86px}
 </style>
 <script>try{if(localStorage.barqTheme=="light")document.documentElement.classList.add("lt")}catch{}</script>
 </head>
@@ -419,6 +421,7 @@ html.lt #ord :is(.amt,.st:not(.rejected,.delivered)){color:#b00710!important}htm
 .bn{position:fixed;z-index:200;inset-inline:12px;top:calc(12px + env(safe-area-inset-top,0px));margin:auto;max-width:420px;background:#e50914;color:#fff;font-weight:700;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px #0008}
 #tab .nb{position:absolute;top:2px;inset-inline-end:18%;background:#e50914;color:#fff;font:700 11px/18px sans-serif;min-width:18px;border-radius:9px}#tab .nb:empty{display:none}
 #ord .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#ord .chips2 button{background:#1b1b1f;border:1px solid #333;color:inherit;border-radius:10px;padding:6px 10px;min-height:40px}#ord .chips2 button[aria-pressed=true]{background:#e50914;color:#fff}#ord summary{cursor:pointer;font-weight:600}
+#ord .mini{width:86px;aspect-ratio:460/215;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline:6px;pointer-events:none}#ord .drop{border:2px dashed #e50914!important;background:#e5091422!important}
 .ftk{display:block;margin:14px auto 0;padding:0 24px;background:#121212;color:#fff;border:1px solid #e50914}
 html.lt .ftk{background:#fff;color:#111}
 </style>
@@ -648,7 +651,7 @@ const tabs=()=>`<div class="tabs">${[["orders","الطلبات","Orders"],["prod
 function drawAdmin(){
  const T=w("لوحة الإدارة","Admin panel");
  if(tab=="orders"){frame(T,tabs()+`<input data-a="q" type="search" placeholder="${w("رقم الطلب، الاسم، الهاتف","Order no, name, phone")}" value="${esc(flt.q)}"><select data-a="s"><option value="">${w("كل الحالات","All statuses")}</option>${Object.keys(ST).map(s=>`<option value="${s}"${flt.s==s?" selected":""}>${stName(s)}</option>`).join("")}</select><div class="g2"><label>${w("من تاريخ","From")}<input type="date" data-a="from" value="${flt.from}"></label><label>${w("إلى تاريخ","To")}<input type="date" data-a="to" value="${flt.to}"></label></div><div id="alist" style="margin-top:12px"></div>`);list()}
- else if(tab=="products"){frame(T,tabs()+`<div class="chips2">${Object.entries(SECS).map(([k,[a,e]])=>`<button data-x="sec" data-v="${k}" aria-pressed="${k==psec}">${w(a,e)}</button>`).join("")}</div><button class="b y" data-x="new">+ ${w("إضافة منتج بهذا القسم","Add a product here")}</button><input data-a="pq" type="search" placeholder="${w("ابحث","Search")}" value="${esc(pq)}"><p class="err" id="perr" role="alert"></p><div id="plist"></div>`);plist()}
+ else if(tab=="products"){frame(T,tabs()+`<div class="chips2">${Object.entries(SECS).map(([k,[a,e]])=>`<button data-x="sec" data-v="${k}" aria-pressed="${k==psec}">${w(a,e)}</button>`).join("")}</div><button class="b y" data-x="new">+ ${w("إضافة منتج بهذا القسم","Add a product here")}</button><input data-a="pq" type="search" placeholder="${w("ابحث","Search")}" value="${esc(pq)}"><p class="err" id="perr" role="alert"></p><small>${w("على الكمبيوتر: اسحب الصورة واتركها فوق المنتج، بتنحفظ لحالها.","On a computer: drag an image onto a product to save it.")}</small><div id="plist"></div>`);plist()}
  else{const sold=all.filter(o=>SOLD.includes(o.status)),today=new Date().toDateString(),top={};sold.forEach(o=>(o.items||[]).forEach(x=>top[x.name]=(top[x.name]||0)+Number(x.qty)));
   const row=(a,b)=>`<div class="l"><span>${a}</span><b dir="ltr">${b}</b></div>`;
   frame(T,tabs()+`<div class="c">${row(w("مبيعات مؤكدة","Confirmed sales"),jd(sold.reduce((a,o)=>a+Number(o.total),0)))}${row(w("طلبات مؤكدة","Confirmed orders"),sold.length)}${row(w("مبيعات طلبات اليوم","Sales from today's orders"),jd(sold.filter(o=>o.createdAt?.toDate?.().toDateString()==today).reduce((a,o)=>a+Number(o.total),0)))}</div><div class="c">${Object.keys(ST).map(s=>row(stName(s),all.filter(o=>o.status==s).length)).join("")}</div><div class="c"><b>${w("الأكثر مبيعاً","Best sellers")}</b>${Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,c])=>row(esc(n),c)).join("")||`<p>-</p>`}</div><small>${w("الأرقام من آخر 500 طلب. غير المدفوع والمرفوض وقيد المراجعة مش محسوبين بالمبيعات.","Based on the latest 500 orders. Unpaid, rejected and in-review orders are not counted as sales.")}</small>`)}
@@ -705,7 +708,7 @@ function rows(){
 function plist(){
  const box=q_("#plist");if(!box)return;const k=pq.trim().toLowerCase(),l=rows().filter(p=>!k||(p.name+" "+p.i).toLowerCase().includes(k));
  const f=(k_,lab,val,extra="")=>`<label>${lab}<input data-e="${k_}" value="${esc(val)}" ${extra}></label>`;
- box.innerHTML=l.slice(0,shown).map(p=>`<details class="c" data-p="${esc(p.i)}"${p.i==open_?" open":""}><summary><span dir="auto">${esc(p.name||w("منتج جديد","New product"))}</span> — <b dir="ltr">${jd(p.jod||0)}</b>${p.sold?" · "+w("نفدت","sold out"):""}${p.hidden?" · "+w("محذوف/مخفي","removed"):""}</summary>
+ box.innerHTML=l.slice(0,shown).map(p=>`<details class="c" data-p="${esc(p.i)}"${p.i==open_?" open":""}><summary><img class="mini" alt="" loading="lazy" src="${esc(p.img)}" ${p.img?"":"hidden"}><span dir="auto">${esc(p.name||w("منتج جديد","New product"))}</span> — <b dir="ltr">${jd(p.jod||0)}</b>${p.sold?" · "+w("نفدت","sold out"):""}${p.hidden?" · "+w("محذوف/مخفي","removed"):""}</summary>
  ${p.img?`<img class="pf" data-th style="max-height:130px" alt="" src="${esc(p.img)}">`:`<img class="pf" data-th hidden alt="">`}<label>${w("صورة المنتج","Product image")}<input type="file" accept="image/*" data-img></label>${p.own?`<button class="b" data-x="noimg">${w("حذف صورتي","Remove my image")}</button>`:""}
  ${f("name",w("الاسم","Name"),p.name,'dir="auto" maxlength="100"')}${f("desc",w("الوصف","Description"),p.desc,'dir="auto" maxlength="400"')}${f("jod",w("السعر (د.أ)","Price (JOD)"),p.jod,'type="number" min="0" step="0.01"')}${f("old",w("السعر القديم قبل الخصم (اختياري)","Old price (optional)"),p.old,'type="number" min="0" step="0.01"')}
  <label class="l">${w("نفدت الكمية","Sold out")}<input type="checkbox" data-e="sold" ${p.sold?"checked":""}></label>
@@ -726,9 +729,25 @@ async function saveCat(btn,change){
 const pimg={};
 async function shrink(file){
  const url=URL.createObjectURL(file),im=new Image();
- try{im.src=url;await im.decode();const k=Math.min(1,420/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,im.naturalWidth*k|0);c.height=Math.max(1,im.naturalHeight*k|0);const x=c.getContext("2d");x.fillStyle="#17191f";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.72)}
+ try{im.src=url;await im.decode();const W=460,H=215,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#17191f";x.fillRect(0,0,W,H);
+  const r=im.naturalWidth/im.naturalHeight,k=(r>1.6&&r<2.8?Math.max:Math.min)(W/im.naturalWidth,H/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;
+  x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);return c.toDataURL("image/jpeg",.76)}
  finally{URL.revokeObjectURL(url)}
 }
+/* سحب صورة من الكمبيوتر وإفلاتها فوق المنتج */
+const hasFile=e=>[...(e.dataTransfer?.types||[])].includes("Files");
+const unmark=()=>d.querySelectorAll(".drop").forEach(n=>n.classList.remove("drop"));
+d.addEventListener("dragover",e=>{if(!hasFile(e))return;e.preventDefault();const c=e.target.closest?.("[data-p]");unmark();c?.classList.add("drop");e.dataTransfer.dropEffect=c?"copy":"none"});
+d.addEventListener("dragleave",e=>{if(!d.contains(e.relatedTarget))unmark()});
+d.addEventListener("drop",async e=>{
+ if(!hasFile(e))return;e.preventDefault();unmark();
+ const c=e.target.closest("[data-p]"),f=e.dataTransfer.files[0];if(!c||!f)return;
+ const say=m=>{const p=q_("#perr");if(p)p.textContent=m;pop(m)};
+ if(!/^image\//.test(f.type))return say(w("هذا الملف مش صورة.","That file is not an image."));
+ try{pimg[c.dataset.p]=await shrink(f)}catch{return say(w("ما قدرنا نقرأ الصورة.","Could not read the image."))}
+ const th=c.querySelector("[data-th]");th.src=pimg[c.dataset.p];th.hidden=false;
+ const btn=c.querySelector('[data-x="save"]');await edit(btn,"save");
+});
 async function edit(btn,mode){
  const c=btn.closest("[data-p]"),i=c.dataset.p,v=k=>c.querySelector(`[data-e="${k}"]`),num=k=>Math.round(+v(k).value*100)/100||0;
  const name=v("name").value.trim(),desc=v("desc").value.trim(),jod=num("jod"),old=num("old"),sold=v("sold").checked,img=pimg[i];
